@@ -73,16 +73,23 @@ if _font_lg is None:
 
 
 def put_vn(frame, text, pos, font, color=(255, 255, 255), bg=None):
-    """Ve chu Unicode len frame BGR cua OpenCV."""
-    pil = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-    d   = ImageDraw.Draw(pil)
+    """Ve chu Unicode len vung ROI cua frame BGR (nhanh hon ~8x so voi convert ca anh)."""
+    h, w = frame.shape[:2]
     x, y = pos
+    y0 = max(0, y - 8)
+    y1 = min(h, y + 64)
+    if y1 <= y0:
+        return
+    roi = frame[y0:y1]
+    pil = Image.fromarray(cv2.cvtColor(roi, cv2.COLOR_BGR2RGB))
+    d   = ImageDraw.Draw(pil)
+    ry  = y - y0
     if bg is not None:
-        bb = d.textbbox((x, y), text, font=font)
+        bb = d.textbbox((x, ry), text, font=font)
         p  = 5
         d.rectangle([bb[0]-p, bb[1]-p, bb[2]+p, bb[3]+p], fill=bg)
-    d.text((x, y), text, font=font, fill=(color[2], color[1], color[0]))
-    frame[:] = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
+    d.text((x, ry), text, font=font, fill=(color[2], color[1], color[0]))
+    frame[y0:y1] = cv2.cvtColor(np.array(pil), cv2.COLOR_RGB2BGR)
 
 
 # ─── Beep ────────────────────────────────────────────────────────────────────
@@ -209,15 +216,6 @@ while True:
         n = F.normalize(raw, base)
         r = det.update(n, now)
 
-        # --- Phat hien ngap (co cooldown 5s) ---
-        if r["yawn"] and now - last_yawn > 5:
-            last_yawn = now
-            db.add_event(con, sid, "yawn", 1, r["conf"])
-            beeps[1].play()
-            if now - last_speak > TTS_CD:
-                speak("Bạn đang ngáp. Hãy nghỉ ngơi!")
-                last_speak = now
-
         # Ve khung mat + ten tai xe + vien mat (xanh = mo, do = nham)
         if fid and gallery:
             label = f"{seen_name or 'Nguoi la'} ({seen_score:.2f})"
@@ -227,14 +225,17 @@ while True:
         FID.draw_face(frame, pts, label, closed=r["closed"], color_face=fcol)
         dn = det.disp_n
         cv2.putText(frame,
-                    f"Nham mat={dn[5]:.2f}  Ha mieng={dn[6]:.2f}  pitch={dn[2]:+.2f}  yaw={dn[4]:+.2f}",
+                    f"Nham mat={dn[5]:.2f}  Ha mieng={dn[6]:.2f}  MAR={dn[1]:.2f}  pitch={dn[2]:+.2f}  yaw={dn[4]:+.2f}",
                     (20, 68), cv2.FONT_HERSHEY_SIMPLEX, 0.52, (220, 220, 220), 1)
 
     status_id = r["status"]
 
-    # --- Cap nhat muc + beep ---
+    # --- Cap nhat muc + luu su kien + beep ---
     if r["level"] > level or (r["level"] and r["etype"] != cur_etype):
-        db.add_event(con, sid, r["etype"], r["level"], r["conf"])
+        if r["etype"] != "yawn" or now - last_yawn > 5.0:
+            if r["etype"] == "yawn":
+                last_yawn = now
+            db.add_event(con, sid, r["etype"], r["level"], r["conf"])
     level, cur_etype = r["level"], r["etype"]
 
     if level and now - last_beep > (0.7 if level == 2 else 2.0):
@@ -243,7 +244,9 @@ while True:
 
     # --- TTS canh bao ---
     if level and now - last_speak > TTS_CD:
-        if cur_etype == "distracted":
+        if cur_etype == "yawn":
+            speak("Bạn đang ngáp. Hãy nghỉ ngơi!")
+        elif cur_etype == "distracted":
             speak("Hãy nhìn về phía trước!")
         elif cur_etype == "no_face":
             speak("Không thấy khuôn mặt.")
@@ -256,12 +259,14 @@ while True:
     # --- Overlay canh bao ---
     h, w = frame.shape[:2]
     if level:
-        color = (0, 0, 255) if level == 2 else (0, 140, 255)
+        color = (0, 0, 255) if level == 2 else (0, 165, 255) if cur_etype == "yawn" else (0, 140, 255)
         cv2.rectangle(frame, (0, 0), (w-1, h-1), color, 14)
         overlay = frame.copy()
         cv2.rectangle(overlay, (0, h-95), (w, h), color, -1)
         cv2.addWeighted(overlay, 0.45, frame, 0.55, 0, frame)
-        if cur_etype == "distracted":
+        if cur_etype == "yawn":
+            warn_text = "🥱 CẢNH BÁO: BẠN ĐANG NGÁP - HÃY NGHỈ NGƠI!"
+        elif cur_etype == "distracted":
             warn_text = "👀 HÃY NHÌN VỀ PHÍA TRƯỚC!"
         elif cur_etype == "no_face":
             warn_text = "⚠  KHÔNG THẤY KHUÔN MẶT"

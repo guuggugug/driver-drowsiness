@@ -33,7 +33,8 @@ CHEEK_R, CHEEK_L, NOSE = 234, 454, 1
 YAW_AWAY = 0.25      # |yaw| > nguong nay = dang quay mat sang ben
 YAW_ONE_EYE = 0.12   # |yaw| > nguong nay = EAR chi tin con mat gan camera
 BLINK_CLOSED = 0.5   # blink_n > nguong nay = mat nham (theo model MediaPipe)
-JAW_OPEN = 0.4       # jaw > nguong nay = mieng ha to
+JAW_OPEN = 0.38      # jaw > nguong nay = mieng ha to (MediaPipe blendshape)
+MAR_YAWN = 0.45      # MAR > nguong nay = mieng mo doc ro (ngap)
 
 
 def _d(a, b):
@@ -103,7 +104,19 @@ class FaceTracker:
                 bs = {c.category_name: c.score for c in result.face_blendshapes[0]}
                 self.extras["blink_l"] = bs.get("eyeBlinkLeft")
                 self.extras["blink_r"] = bs.get("eyeBlinkRight")
-                self.extras["jaw"] = bs.get("jawOpen")
+                jaw_raw = bs.get("jawOpen")
+                if jaw_raw is not None:
+                    funnel = max(bs.get("mouthFunnel", 0.0), 0.5 * bs.get("mouthPucker", 0.0))
+                    smile = 0.5 * (bs.get("mouthSmileLeft", 0.0) + bs.get("mouthSmileRight", 0.0))
+                    mclose = bs.get("mouthClose", 0.0)
+                    # Ngap that thuong ha ham + tron mieng (funnel), it khi cuoi (smile) hoac ngam moi
+                    jaw_eff = min(1.0, jaw_raw + (0.18 * funnel if jaw_raw > 0.22 else 0.0))
+                    if mclose > 0.35:
+                        jaw_eff *= (1.0 - 0.7 * mclose)
+                    if smile > 0.30 and jaw_raw < 0.65:
+                        jaw_eff *= (1.0 - 0.65 * smile)
+                    self.extras["jaw"] = float(np.clip(jaw_eff, 0.0, 1.0))
+                    self.extras["smile"] = float(smile)
             if result.facial_transformation_matrixes:
                 R = np.array(result.facial_transformation_matrixes[0])[:3, :3]
                 self.extras["yaw_deg"] = math.degrees(math.atan2(R[0, 2], R[2, 2]))
@@ -176,14 +189,21 @@ def calibrate_from(raws):
 def normalize(raw, base):
     """Ca nhan hoa theo baseline cua nguoi dung.
     Tra ve [ear_n, mar, dpitch, roll, yaw, blink_n, jaw]."""
-    ear_n = raw[0] / base["ear"]
+    ear_n = raw[0] / (base["ear"] + 1e-9)
     b0 = base.get("blink") or 0.0
+    blink_ear = float(np.clip((0.90 - ear_n) / 0.40, 0.0, 1.0))
     if np.isnan(raw[5]):
         # Khong co blendshape -> uoc luong diem nham mat tu EAR
-        blink_n = float(np.clip((0.95 - ear_n) / 0.55, 0, 1))
+        blink_n = blink_ear
     else:
-        blink_n = float(np.clip((raw[5] - b0) / (1 - b0 + 1e-9), 0, 1))
-    jaw = float(np.clip(raw[1], 0, 1)) if np.isnan(raw[6]) else raw[6]
+        blink_mp = float(np.clip((raw[5] - b0) / (1.0 - b0 + 1e-9), 0.0, 1.0))
+        # Ket hop EAR khi nhin gan thang de bat nhay ca mat nham lan lim dim
+        blink_n = max(blink_mp, 0.85 * blink_ear) if abs(raw[4]) < YAW_AWAY else blink_mp
+    if np.isnan(raw[6]):
+        jaw = float(np.clip((raw[1] - 0.10) / 0.65, 0.0, 1.0))
+    else:
+        jaw_mar = float(np.clip((raw[1] - 0.15) / 0.65, 0.0, 1.0))
+        jaw = float(max(raw[6], jaw_mar * (0.85 if raw[6] > 0.18 else 0.45)))
     return np.array([ear_n, raw[1], raw[2] - base["pitch"], raw[3], raw[4], blink_n, jaw])
 
 
@@ -197,7 +217,7 @@ def window_features(w):
     e, m, p, r, y, b, j = np.asarray(w, dtype=float).T
     ay = np.abs(y)
     return [e.mean(), e.min(), e.std(), float((e < 0.75).mean()),
-            m.mean(), m.max(), float((m > 0.6).mean()),
+            m.mean(), m.max(), float((m > MAR_YAWN).mean()),
             p.mean(), p.min(), float(np.abs(r).mean()),
             ay.mean(), ay.max(), float((ay > YAW_AWAY).mean()),
             b.mean(), b.max(), float((b > BLINK_CLOSED).mean()),

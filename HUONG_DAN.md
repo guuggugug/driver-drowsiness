@@ -11,7 +11,7 @@ Tài liệu này hướng dẫn từng bước từ lúc mở môi trường, đ
 
 ```cmd
 cd C:\Users\tule\Documents\GitHub\driver-drowsiness
-.venv\Scriptsctivate
+.venv\Scripts\activate
 ```
 
 > **Lưu ý:** Nếu thấy `( .venv )` ở đầu dòng lệnh nghĩa là đã kích hoạt thành công.
@@ -74,7 +74,13 @@ python collect_data.py --user ten_ban
 - Nhấn `SPACE` để **bật/tắt** ghi (mỗi lần bật/tắt là 1 phiên; nên ghi ít nhất **3 phiên** cho mỗi nhãn).
 - Nhấn `q` để thoát.
 
-### 4.2. Train model
+### 4.2. (Tùy chọn) Nạp thêm dataset video ngáp YawDD
+```cmd
+python ingest_yawdd.py --root "C:\Users\tule\Downloads\archive"
+```
+Lệnh này tự động quét cả 2 bộ video `Dash` (góc quay thẳng) và `Mirror` (góc gương), tách đúng các đoạn đang ngáp thật sự (nhãn `2`) và các đoạn lái xe / nói chuyện bình thường (nhãn `0`) vào `monitor.db`.
+
+### 4.3. Train model
 ```cmd
 python train.py
 ```
@@ -94,8 +100,10 @@ Nếu chạy thực tế thấy quá nhạy hoặc chưa nhạy, bạn có thể
 | `--open-veto 0.25` | `0.25` | Ngưỡng mắt mở rõ để bác bỏ cảnh báo sai của model tự train |
 | `--warn-after 1.0` | `1.0` | Số giây nhắm mắt liên tục trước khi cảnh báo nhẹ |
 | `--alarm-after 2.0` | `2.0` | Số giây nhắm mắt liên tục trước khi báo động mạnh |
+| `--yawn-after 1.0` | `1.0` | Số giây há miệng to liên tục để xác nhận ngáp và cảnh báo |
 | `--yaw-thresh 0.25` | `0.25` | Ngưỡng góc quay đầu (`~25 độ`), vượt mức này coi là đang nhìn chỗ khác |
-| `--distract-after 3.0` | `3.0` | Số giây quay mặt liên tục trước khi nhắc nhìn về phía trước (`0` để tắt) |
+| `--distract-after 2.0` | `2.0` | Số giây quay mặt liên tục trước khi nhắc nhìn về phía trước (`0` để tắt) |
+| `--smooth-frames 10` | `10` | Số frame làm mượt trạng thái hiển thị (`~0.4s`) |
 | `--recalibrate` | Tắt | Ép hiệu chỉnh lại mắt ngay khi mở app |
 | `--no-faceid` | Tắt | Tắt nhận diện khuôn mặt tài xế |
 

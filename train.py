@@ -45,13 +45,17 @@ print("Nguon du lieu theo loai phien:",
       df.assign(src=df["kind"].str.split(":").str[0]).groupby("src")["label"].count().to_dict())
 
 # ---------- Kiem tra nhan co hop ly khong (dua tren model MediaPipe) ----------
-print("\nDiem nham mat trung binh theo nhan (0 = mo, 1 = nham):")
+print("\nDiem nham mat & ha mieng trung binh theo nhan:")
+for lab, g in df.groupby("label"):
+    print(f"  {lab} ({F.LABELS.get(lab, '?')}): blink={g['blink'].mean():.2f}, "
+          f"jaw={g['jaw'].mean():.2f}, mar={g['mar'].mean():.2f}")
 bm = df.groupby("label")["blink"].mean()
-for lab, v in bm.items():
-    print(f"  {lab} ({F.LABELS.get(lab, '?')}): blink={v:.2f}")
 if 0 in bm and 1 in bm and bm[1] <= bm[0] + 0.1:
     print("  !! CANH BAO: mau 'buon ngu' (1) co mat MO gan bang/hon mau 'tinh tao' (0).\n"
           "     Co the ban da gan nhan nham. Khi ghi nhan 1 hay NHAM MAT / lim dim that su.")
+if 1 not in bm:
+    print("  [Ghi chu] Dataset hien tai chuyen cho phan loai Tinh tao/Noi chuyen (0) vs Ngap (2).\n"
+          "            Trang thai Buon ngu (nham mat/gat dau) van duoc MediaPipe phat hien truc tiep trong app.py.")
 
 # ---------- 1) MODEL FRAME: moi mau la 1 anh/frame doc lap ----------
 Xf = df[F.FRAME_FEATURES].to_numpy()

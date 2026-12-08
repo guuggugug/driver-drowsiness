@@ -35,7 +35,13 @@
 - app.py: `--yaw-thresh 0.25` (nguong coi la quay mat, xem so `yaw=` tren man hinh),
   `--distract-after 3` (giay quay mat lien tuc -> nhac nhin ve phia truoc, 0 = tat).
 
-## Cach 2: Dung them dataset NTHU-DDD tu Kaggle (chinh xac hon, nhieu nguoi hon)
+## Cach 2: Train phat hien ngap voi dataset video YawDD
+    python ingest_yawdd.py --root "C:/Users/tule/Downloads/archive" --dry-run
+    python ingest_yawdd.py --root "C:/Users/tule/Downloads/archive"
+    python train.py
+    python app.py --user ten_ban
+
+## Cach 3: Dung them dataset NTHU-DDD tu Kaggle (chinh xac hon, nhieu nguoi hon)
     1) Tai va giai nen dataset Kaggle ve may ban.
     2) Xem thu cau truc va kiem tra nhan doan duoc (KHONG nap gi ca):
          python ingest_nthu.py --root "duong/dan/toi/dataset" --dry-run
