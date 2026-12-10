@@ -13,7 +13,7 @@ Hệ thống được phát triển, huấn luyện và đo hiệu năng trên m
 | Bộ vi xử lý | AMD Ryzen 9 7945HX with Radeon Graphics, 16 nhân, 32 luồng |
 | Bộ nhớ trong | 31,7 GB |
 | Hệ điều hành | Microsoft Windows 11 Home 64-bit, phiên bản 10.0.26300 |
-| Camera | Camera tích hợp của máy tính xách tay (Integrated Camera), độ phân giải `[CẦN ĐIỀN THÔNG TIN: độ phân giải và tốc độ khung hình tối đa của camera]` |
+| Camera | Camera tích hợp của máy tính xách tay (Integrated Camera), độ phân giải tối đa 640×480 (0,3 megapixel), là độ phân giải ứng dụng sử dụng |
 | Thiết bị kiểm thử bổ sung | `[CẦN ĐIỀN THÔNG TIN: cấu hình máy và camera của các thành viên khác nếu tham gia kiểm thử điều kiện DK6]` |
 
 *Bảng 3.1. Thông số môi trường phần cứng*
@@ -175,15 +175,15 @@ Kiểm thử chức năng nhằm xác minh hệ thống được cài đặt đ�
 1. Độ chính xác theo khung hình (tính sau thời gian chuyển trạng thái) từ 80% trở lên.
 2. Cảnh báo đúng yêu cầu: kịch bản "phải cảnh báo" thì có cảnh báo đúng loại; kịch bản "không được cảnh báo" thì không có lần cảnh báo buồn ngủ nào.
 
-Bảng 3.4 tổng hợp 5 kịch bản tiêu biểu. Toàn bộ 22 kịch bản, kèm lệnh chạy và cách đọc kết quả, được trình bày tại Phụ lục K.
+Nhóm A được chạy ở năm điều kiện DK1 đến DK5 với cùng một người dùng (hồ sơ `le_anh_tu`), cùng lần chạy so sánh chế độ AB; điều kiện DK6 (người dùng thứ hai) chưa thực hiện. Nhóm B đã thực hiện 10 trên 11 kịch bản; TC-17 cần hai người dùng đã đăng ký nên chưa thực hiện. Bảng 3.4 tổng hợp 5 kịch bản tiêu biểu; kết quả nhóm A trong bảng lấy ở điều kiện DK1. Toàn bộ 22 kịch bản được trình bày tại Phụ lục K.
 
 | Kịch bản | Dữ liệu đầu vào | Quy trình thực hiện và kết quả kỳ vọng | Kết quả |
 |---|---|---|---|
-| TC-03: Nhắm mắt hoàn toàn | Người dùng đã hiệu chỉnh; nhìn thẳng, nhắm kín hai mắt 6 giây | Chạy `evaluate.py --only TC03`. Kỳ vọng: trạng thái "buồn ngủ"; có cảnh báo `drowsy`; độ trễ cảnh báo khoảng 1–1,5 giây | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM: độ chính xác khung hình, độ trễ, Đạt/Không đạt]` |
-| TC-05: Quay đầu sang trái, mắt mở | Quay đầu khoảng 30–45 độ sang trái, mắt mở, 8 giây | Kỳ vọng: trạng thái "nhìn chỗ khác"; không có cảnh báo buồn ngủ | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM]` |
-| TC-08: Ngáp | Há miệng to, giữ 3–4 giây | Kỳ vọng: trạng thái "ngáp"; không có cảnh báo buồn ngủ | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM]` |
-| TC-09: Nói chuyện, cười | Nói chuyện và cười tự nhiên 10 giây | Kỳ vọng: trạng thái "tỉnh táo"; không bị nhận nhầm là ngáp; không có cảnh báo buồn ngủ | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM]` |
-| TC-17: Tự chuyển hồ sơ | Hai người dùng đã đăng ký và đã hiệu chỉnh; đổi người ngồi khi `app.py` đang chạy | Kỳ vọng: sau khoảng 3 giây, tên trên khung mặt đổi; dòng lệnh in "Doi tai xe"; có lời chào; bảng `sessions` có phiên `monitor` mới | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM: thời gian chuyển đo được, Đạt/Không đạt]` |
+| TC-03: Nhắm mắt hoàn toàn | Người dùng đã hiệu chỉnh; nhìn thẳng, nhắm kín hai mắt 6 giây | Kỳ vọng: trạng thái "buồn ngủ"; có cảnh báo `drowsy` | Độ chính xác khung hình 100%; có cảnh báo buồn ngủ. **Đạt.** Đạt ở cả 5 điều kiện |
+| TC-05: Quay đầu sang trái, mắt mở | Quay đầu khoảng 30–45 độ sang trái, mắt mở, 8 giây | Kỳ vọng: trạng thái "nhìn chỗ khác"; không có cảnh báo buồn ngủ | Độ chính xác khung hình 100% nhưng phát sinh 1 lần cảnh báo buồn ngủ. **Không đạt.** Đạt 2 trên 5 điều kiện |
+| TC-08: Ngáp | Há miệng to, giữ 3–4 giây | Kỳ vọng: trạng thái "ngáp"; không có cảnh báo buồn ngủ | Độ chính xác khung hình 100% nhưng phát sinh 1 lần cảnh báo buồn ngủ. **Không đạt.** Đạt 4 trên 5 điều kiện |
+| TC-09: Nói chuyện, cười | Nói chuyện và cười tự nhiên 10 giây | Kỳ vọng: trạng thái "tỉnh táo"; không nhận nhầm là ngáp; không có cảnh báo buồn ngủ | Độ chính xác khung hình 96,6%; không nhận nhầm là ngáp; không có cảnh báo. **Đạt.** Đạt 1 trên 5 điều kiện |
+| TC-22: Đóng phiên khi thoát bất thường | Ứng dụng đang giám sát; (a) đóng cửa sổ dòng lệnh, (b) đóng cửa sổ hình ảnh | Kỳ vọng: phiên giám sát có thời điểm kết thúc trong cả hai trường hợp | (a) 1 phiên mới, đã đóng; (b) 1 phiên mới, đã đóng, ứng dụng thoát bình thường. **Đạt** |
 
 *Bảng 3.4. Tổng hợp kết quả kiểm thử chức năng tiêu biểu*
 
@@ -210,30 +210,41 @@ Vì vậy, đánh giá trên dữ liệu thời gian thực ở phần b là că
 
 #### b) Đánh giá hệ thống trên dữ liệu thời gian thực
 
-Hệ thống hoàn chỉnh được đánh giá bằng `evaluate.py` với các chỉ số đã cài đặt: độ chính xác theo khung hình; precision, recall, F1 theo từng trạng thái; tỷ lệ phát hiện cảnh báo; số lần báo nhầm buồn ngủ và số lần báo nhầm trên phút; độ trễ cảnh báo buồn ngủ trung bình; tỷ lệ nhận diện đúng người dùng.
+Hệ thống hoàn chỉnh được đánh giá bằng `evaluate.py` với các chỉ số đã cài đặt: độ chính xác theo khung hình; precision, recall, F1 theo từng trạng thái; tỷ lệ phát hiện cảnh báo; số lần báo nhầm buồn ngủ và số lần báo nhầm trên phút; độ trễ cảnh báo; tỷ lệ nhận diện đúng người dùng. Số liệu tổng hợp được tính bằng chính các hàm của `evaluate.py` trên năm lần chạy DK1 đến DK5 (10.523 khung hình được chấm điểm).
 
-Nhóm thực hiện thêm **thí nghiệm so sánh chế độ** (ablation): chạy cùng bộ kịch bản ở chế độ có mô hình cửa sổ và ở chế độ chỉ dùng luật MediaPipe (tham số `--model-window "" --model-frame ""`), nhằm đo đóng góp của mô hình tự huấn luyện.
+Nhóm thực hiện thêm **thí nghiệm so sánh chế độ**: chạy cùng bộ kịch bản ở chế độ chỉ dùng luật MediaPipe (tham số `--model-window "" --model-frame ""`), nhằm đo đóng góp của mô hình tự huấn luyện.
 
 | Chỉ số đánh giá thực nghiệm | Giá trị ghi nhận | Nguồn số liệu |
 |---|---|---|
 | Mô hình khung hình: độ chính xác / F1 lớp ngáp (tập kiểm tra tách theo phiên) | 0,97 / 0,92 | `train.py` |
 | Mô hình cửa sổ: độ chính xác / F1 lớp ngáp (tập kiểm tra tách theo phiên) | 1,00 / 0,98 | `train.py` |
-| Độ chính xác theo khung hình của hệ thống, điều kiện DK1 (ánh sáng bình thường) | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM]` | `eval_results/.../report.md` |
-| Tỷ lệ phát hiện cảnh báo (TC-03, TC-04, TC-10, TC-11) | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM]` | `report.md` |
-| Số lần báo nhầm buồn ngủ / báo nhầm trên phút (7 kịch bản không buồn ngủ) | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM]` | `report.md` |
-| Độ trễ cảnh báo buồn ngủ trung bình (TC-03, TC-04, TC-10) | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM]` | `report.md` |
-| Recall trạng thái buồn ngủ / F1 trạng thái ngáp | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM]` | `report.md` |
-| Độ chính xác theo khung hình tổng hợp mọi điều kiện DK1–DK6 | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM]` | `eval_results/_TONG_HOP/report.md` |
-| Tỷ lệ nhận diện đúng người dùng đã đăng ký / người lạ | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM]` | Mục "Nhan dien tai xe" trong `report.md` |
-| So sánh chế độ: độ chính xác khung hình có mô hình so với chỉ dùng luật | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM]` | Hai lần chạy `report.md` |
+| Độ chính xác theo khung hình, điều kiện DK1 | 88,4% (1.973 khung hình) | `report.md` DK1 |
+| Độ chính xác theo khung hình, tổng hợp DK1–DK5 | 90,3%; theo từng điều kiện từ 84,5% (ngồi xa) đến 97,2% (ngược sáng) | 5 lần chạy |
+| Tỷ lệ phát hiện cảnh báo ở kịch bản phải cảnh báo (TC-03, TC-04, TC-10, TC-11) | 100% ở cả 5 điều kiện | 5 lần chạy |
+| Precision / recall / F1 trạng thái buồn ngủ (DK1–DK5) | 66,3% / 100% / 79,7% | 5 lần chạy |
+| F1 trạng thái ngáp / nhìn chỗ khác / không thấy mặt (DK1–DK5) | 99,9% / 97,6% / 95,7% | 5 lần chạy |
+| Số lần báo nhầm buồn ngủ ở 7 kịch bản không buồn ngủ (DK1–DK5) | 28 lần, tương đương 4,47 lần mỗi phút | 5 lần chạy |
+| Số kịch bản Đạt | 35 trên 55 lượt (DK1: 6/11) | 5 lần chạy |
+| Tỷ lệ nhận diện đúng người dùng đã đăng ký (DK1, sau khi loại hồ sơ trùng) | 100% (81/81 lần) | `report.md` DK1 |
+| Người lạ được xử lý bằng hồ sơ mặc định (TC-16) | Đúng | Kiểm thử nhóm B |
+| So sánh chế độ: độ chính xác khung hình / số kịch bản Đạt / số lần báo nhầm | Chỉ dùng luật: 95,3% / 6 / 6; có mô hình (DK1): 88,4% / 6 / 7 | 2 lần chạy |
 
 *Bảng 3.5. Tổng hợp số liệu thực nghiệm về độ chính xác và hiệu quả của hệ thống*
+
+**Nhận xét kết quả.**
+
+- **Độ nhạy cao, độ đặc hiệu chưa tốt.** Hệ thống không bỏ sót lần nào: mọi kịch bản buồn ngủ (TC-03, TC-04, TC-10) đều có cảnh báo ở cả 5 điều kiện, recall trạng thái buồn ngủ đạt 100%. Ngược lại, precision chỉ 66,3%: trong ma trận nhầm lẫn tổng hợp, 894 trên 6.033 khung hình tỉnh táo bị nhận là buồn ngủ. Đây là nguyên nhân chính khiến chỉ 35 trên 55 lượt kịch bản đạt.
+- **Nguồn báo nhầm tập trung ở vài hành vi.** Phân bố 28 lần báo nhầm theo kịch bản: chớp mắt liên tục (TC-02) 13 lần, không đạt ở cả 5 điều kiện; nói chuyện và cười (TC-09) 6 lần; cúi nhìn xuống (TC-07) 4 lần; quay đầu (TC-05, TC-06) 4 lần; ngáp (TC-08) 1 lần. Với chớp mắt liên tục, các lần nhắm ngắn nối tiếp nhau bị bộ trung bình 8 khung hình và dung sai mở mắt 0,4 giây gộp thành một khoảng nhắm mắt kéo dài. Khi cười, mắt nheo lại làm tăng hệ số nhắm mắt. Đây là các điểm cần điều chỉnh ngưỡng hoặc bổ sung dữ liệu huấn luyện.
+- **Các trạng thái khác được nhận biết tốt.** F1 trạng thái ngáp đạt 99,9%, phân biệt rõ với nói chuyện. Trạng thái nhìn chỗ khác đạt 97,6%.
+- **Độ trễ cảnh báo đo được không phản ánh độ trễ thực.** Công cụ kiểm thử báo độ trễ trung bình 0,02–0,4 giây, thấp hơn ngưỡng thiết kế 1 giây. Nguyên nhân là người kiểm thử đã nhắm mắt ngay trong 3 giây chuẩn bị, nên cảnh báo đã bật trước khi bắt đầu ghi. Chỉ số này vì vậy không được dùng để kết luận; độ trễ theo thiết kế là 1,0 giây cho mức 1 và 2,0 giây cho mức 2.
+- **Nhận diện người dùng.** Ở lần chạy DK1 đầu tiên, CSDL chứa hai hồ sơ của cùng một người (độ tương đồng chéo trung bình 0,751, gần bằng độ tương đồng giữa các mẫu trong cùng hồ sơ là 0,778). Hai hồ sơ cạnh tranh nhau nên tỷ lệ nhận diện "đúng" ở các lần chạy đầu chỉ từ 13,4% đến 91,6%. Sau khi loại hồ sơ trùng, lần chạy lại DK1 đạt 100%. Lần chạy DK1 đầu tiên vì vậy được thay bằng lần chạy lại trong số liệu tổng hợp. Kết quả này cho thấy hệ thống cần ngăn đăng ký trùng thay vì chỉ cảnh báo (TC-14 phát hiện đúng trùng lặp với điểm 0,95).
+- **Đóng góp của mô hình tự huấn luyện chưa rõ.** Chế độ chỉ dùng luật đạt độ chính xác khung hình 95,3%, so với 88,4% của chế độ có mô hình ở DK1, trong khi số kịch bản Đạt và số lần báo nhầm gần như nhau. Do mô hình chỉ học hai lớp tỉnh táo và ngáp, còn trạng thái buồn ngủ ở cả hai chế độ đều do luật quyết định, kết quả này phù hợp với phân tích tại mục 3.3.2a. Mỗi chế độ mới chạy một lần với một người, nên chênh lệch chưa đủ cơ sở thống kê để kết luận chế độ nào tốt hơn.
 
 ### 3.3.3. Đánh giá hiệu năng và bảo mật hệ thống
 
 #### a) Hiệu năng xử lý
 
-Để đo chi phí tính toán của từng bước một cách lặp lại được, nhóm chạy đúng các hàm của hệ thống (`FaceTracker`, `raw_features`, `normalize`, `Detector.update`, `FaceID`) trên 900 khung hình (300 khung hình đầu của 3 video YawDD thư mục `Dash`, độ phân giải 640×480) trên máy tại Bảng 3.1. Phép đo không tính thời gian chờ camera, vẽ giao diện và hiển thị. Phép đo được thực hiện hai lần: trước và sau khi áp dụng điều chỉnh số luồng dự đoán trình bày bên dưới.
+Để đo chi phí tính toán của từng bước một cách lặp lại được, nhóm chạy đúng các hàm của hệ thống (`FaceTracker`, `raw_features`, `normalize`, `Detector.update`, `FaceID`) trên 900 khung hình (300 khung hình đầu của 3 video YawDD thư mục `Dash`, độ phân giải 640×480, trùng với độ phân giải của webcam dùng khi giám sát) trên máy tại Bảng 3.1. Phép đo không tính thời gian chờ camera, vẽ giao diện và hiển thị. Phép đo được thực hiện hai lần: trước và sau khi áp dụng điều chỉnh số luồng dự đoán trình bày bên dưới.
 
 | Tác vụ đo lường | Trước điều chỉnh (trung bình) | Phiên bản hiện tại (trung bình) | Phiên bản hiện tại (phân vị 95%) |
 |---|---|---|---|
@@ -248,8 +259,9 @@ Nhóm thực hiện thêm **thí nghiệm so sánh chế độ** (ablation): ch�
 | **Tổng xử lý một khung hình, chế độ mô hình cửa sổ** | **52,37 ms** | **18,60 ms** | **20,73 ms** |
 | Trần tốc độ xử lý tương ứng | khoảng 19 khung hình/giây | khoảng 54 khung hình/giây | |
 | Khởi tạo `FaceTracker` / `FaceID` / nạp mô hình cửa sổ | 0,69 s / 0,13 s / 1,09 s | 0,58 s / 0,08 s / 1,11 s | |
-| Tốc độ khung hình thực tế khi chạy với webcam | | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM: tính từ frames.csv]` | |
-| Mức sử dụng CPU và bộ nhớ khi giám sát | | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM: đọc từ Task Manager]` | |
+| Tốc độ khung hình thực tế với webcam, đo trong công cụ kiểm thử (DK1–DK5) | | 22,9–28,7 khung hình/giây | |
+| CPU khi giám sát 2 phút (% tổng 32 luồng, TC-21) | | trung bình 3,0%, cao nhất 4,3% | |
+| Bộ nhớ khi giám sát 2 phút (TC-21) | | trung bình 465 MB, cao nhất 469 MB | |
 
 *Bảng 3.6. Kết quả đo lường hiệu năng các tác vụ chính*
 
@@ -275,4 +287,4 @@ Chương 3 đã trình bày kết quả cài đặt đầy đủ các chức nă
 
 Trên tập kiểm tra tách theo phiên, mô hình cửa sổ đạt F1 0,98 cho lớp ngáp, nhưng kết quả này mang tính lạc quan do cách gán nhãn tự động. Phép đo hiệu năng đã phát hiện điểm nghẽn ở bước dự đoán của mô hình; sau khi điều chỉnh số luồng dự đoán, tổng thời gian xử lý mỗi khung hình giảm từ khoảng 52 ms xuống khoảng 19 ms. Lỗi không đóng phiên khi tắt cửa sổ dòng lệnh cũng đã được khắc phục và kiểm chứng.
 
-Bộ 22 kịch bản kiểm thử trên dữ liệu thời gian thực, cùng thí nghiệm so sánh chế độ, đã được thiết kế và có công cụ chấm điểm tự động. Kết quả thực hiện các kịch bản sẽ được cập nhật vào Bảng 3.4 và Bảng 3.5. Đây là căn cứ để tổng kết đóng góp, hạn chế và hướng phát triển của đề tài trong phần Kết luận.
+Kiểm thử trên dữ liệu thời gian thực ở năm điều kiện cho độ chính xác theo khung hình 90,3%, phát hiện đủ 100% kịch bản buồn ngủ và rời vị trí, nhận diện đúng người dùng 100% sau khi loại hồ sơ trùng; 10 trên 11 kịch bản kiểm thử thủ công đạt yêu cầu. Điểm yếu chính là báo nhầm buồn ngủ khi chớp mắt liên tục, cười hoặc cúi nhìn, với precision trạng thái buồn ngủ 66,3%. Các kết quả này là căn cứ để tổng kết đóng góp, hạn chế và hướng phát triển của đề tài trong phần Kết luận.

@@ -16,6 +16,7 @@ Hệ thống đã được cài đặt với đầy đủ các chức năng theo
 - **Cá nhân hóa:** hiệu chỉnh mức nền 8 giây cho từng người dùng; nhận diện người dùng bằng khuôn mặt (SFace) và tự chuyển hồ sơ khi đổi người.
 - **Quy trình dữ liệu và huấn luyện khép kín:** thu dữ liệu từ webcam, nạp bộ dữ liệu YawDD (đã nạp 124.223 khung hình hợp lệ) và NTHU-DDD, huấn luyện hai mô hình. Trên tập kiểm tra tách theo phiên, mô hình cửa sổ đạt F1 bằng 0,98 cho lớp ngáp.
 - **Công cụ kiểm thử theo kịch bản** tự động chấm độ chính xác theo khung hình, precision, recall, F1, tỷ lệ phát hiện cảnh báo, số lần báo nhầm, độ trễ cảnh báo và tỷ lệ nhận diện đúng người dùng.
+- **Kết quả thực nghiệm thời gian thực:** qua năm điều kiện ánh sáng và vị trí ngồi, hệ thống đạt độ chính xác theo khung hình 90,3%, phát hiện 100% các kịch bản buồn ngủ và rời vị trí, F1 nhận biết ngáp 99,9%, nhận diện đúng người dùng 100% (sau khi loại hồ sơ trùng); 10 trên 11 kịch bản kiểm thử thủ công đạt yêu cầu.
 - **Chạy hoàn toàn cục bộ trên CPU:** sau khi tối ưu số luồng dự đoán, tổng thời gian xử lý mỗi khung hình khoảng 19 ms (trần khoảng 54 khung hình/giây); không lưu ảnh khuôn mặt, chỉ lưu véc-tơ đặc trưng; phiên giám sát luôn được đóng kể cả khi người dùng tắt cửa sổ dòng lệnh.
 
 ## 2. Những hạn chế của hệ thống
@@ -23,7 +24,9 @@ Hệ thống đã được cài đặt với đầy đủ các chức năng theo
 Bên cạnh các kết quả trên, nhóm ghi nhận những hạn chế sau, được xác định từ mã nguồn và các phép đo thực tế:
 
 - **Chưa có mô hình học máy cho trạng thái buồn ngủ.** Toàn bộ 2.300 mẫu thu từ webcam, gồm 1.241 mẫu nhãn buồn ngủ, được ghi trước khi hệ thống bổ sung hệ số nhắm mắt nên bị loại khi huấn luyện. Dữ liệu NTHU-DDD chưa được nạp. Vì vậy mô hình hiện chỉ phân biệt tỉnh táo với ngáp; buồn ngủ được phát hiện bằng luật trên hệ số nhắm mắt.
-- **Đánh giá mô hình còn lạc quan.** Nhãn ngáp của YawDD được cắt tự động bằng chính ngưỡng hệ số há miệng và MAR, trùng với nhóm đặc trưng quan trọng nhất của mô hình. Kết quả F1 gần 1 vì vậy chưa phản ánh độ chính xác trong điều kiện thực tế. `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM: sau khi chạy kiểm thử thời gian thực, bổ sung nhận xét về chênh lệch giữa độ chính xác trên tập kiểm tra và trên dữ liệu thời gian thực]`
+- **Đánh giá mô hình còn lạc quan.** Nhãn ngáp của YawDD được cắt tự động bằng chính ngưỡng hệ số há miệng và MAR, trùng với nhóm đặc trưng quan trọng nhất của mô hình. Trên tập kiểm tra, F1 lớp ngáp gần 1. Trên dữ liệu thời gian thực, thí nghiệm so sánh chế độ chưa cho thấy mô hình tự huấn luyện cải thiện kết quả so với chỉ dùng luật (95,3% so với 88,4% độ chính xác khung hình, mỗi chế độ một lần chạy).
+- **Báo nhầm buồn ngủ còn cao.** Precision trạng thái buồn ngủ chỉ 66,3%; 28 lần báo nhầm trong các kịch bản không buồn ngủ (khoảng 4,5 lần mỗi phút kiểm thử), tập trung ở chớp mắt liên tục (13 lần), nói chuyện và cười (6 lần), cúi nhìn xuống (4 lần). Cảnh báo sai lặp lại dễ khiến người dùng bỏ qua cảnh báo thật.
+- **Phạm vi kiểm thử còn hẹp.** Kiểm thử thời gian thực mới thực hiện với một người dùng; điều kiện người dùng thứ hai (DK6) và kịch bản tự chuyển hồ sơ (TC-17) chưa thực hiện. Đăng ký trùng khuôn mặt chỉ được cảnh báo, không bị chặn, và trên thực tế đã làm giảm tỷ lệ nhận diện ở các lần chạy đầu.
 - **Dung lượng mô hình dự phòng lớn:** tệp `model_frame.joblib` có dung lượng 176 MB dù chỉ được dùng khi thiếu mô hình cửa sổ. Thời gian khởi tạo mô hình khoảng 1 giây.
 - **Giới hạn môi trường:** chỉ chạy trên Windows (đường dẫn phông chữ và tệp khởi động `.bat` dành cho Windows); chỉ theo dõi một khuôn mặt; cần đủ ánh sáng do dùng webcam thường, không có camera hồng ngoại.
 - **Bảo mật cơ bản:** CSDL không được mã hóa trong khi chứa véc-tơ khuôn mặt là dữ liệu sinh trắc học; không có xác thực người dùng; SQLite không bật kiểm tra khóa ngoại.
@@ -33,10 +36,11 @@ Bên cạnh các kết quả trên, nhóm ghi nhận những hạn chế sau, đ
 ## 3. Hướng phát triển trong tương lai
 
 - **Tối ưu thêm hiệu năng và dung lượng:** giảm số cây hoặc độ sâu của mô hình khung hình để thu nhỏ dung lượng tệp; lưu mô hình với `n_jobs = 1` ngay từ bước huấn luyện thay vì điều chỉnh khi nạp.
+- **Giảm báo nhầm buồn ngủ:** dùng kết quả kiểm thử để điều chỉnh các ngưỡng (`blink_thresh`, `release_after`, độ dài cửa sổ trung bình) và phân biệt chuỗi chớp mắt nhanh với nhắm mắt kéo dài, ví dụ đếm số lần mở mắt trong cửa sổ; bổ sung dữ liệu cười, cúi nhìn có nhãn tỉnh táo; mở rộng kiểm thử với nhiều người dùng.
 - **Hoàn thiện dữ liệu và mô hình buồn ngủ:** thu lại dữ liệu webcam có hệ số nhắm mắt cho cả ba nhãn, nạp NTHU-DDD, huấn luyện mô hình ba lớp; gán nhãn thủ công một phần dữ liệu YawDD để có tập kiểm tra độc lập với quy tắc cắt tự động.
 - **Mở rộng sang phân tích cảm xúc:** tận dụng các hệ số biểu cảm mà MediaPipe đã cung cấp, vốn tương ứng với các đơn vị cử động khuôn mặt trong FACS, để xây dựng bộ phân loại trạng thái cảm xúc như căng thẳng, khó chịu, mệt mỏi. Đây là bước nối tiếp tự nhiên từ kiến trúc hiện tại.
 - **Ứng dụng cho tài xế xe công nghệ:** chuyển đường xử lý lên thiết bị di động (MediaPipe có phiên bản cho Android và iOS) để chạy trên điện thoại gắn trên xe; bổ sung camera hồng ngoại cho điều kiện ban đêm; kết hợp cảnh báo trạng thái tức thời với dữ liệu thời gian làm việc để đưa ra gợi ý nghỉ ngơi. Hướng này cần kiểm thử riêng trong điều kiện phương tiện chuyển động và cần tuân thủ quy định về an toàn khi sử dụng thiết bị trên xe.
-- **Tăng cường độ tin cậy và bảo mật:** mã hóa véc-tơ khuôn mặt hoặc toàn bộ CSDL; bật kiểm tra khóa ngoại; bổ sung cơ chế xác nhận trước khi chuyển hồ sơ.
+- **Tăng cường độ tin cậy và bảo mật:** chặn đăng ký khi khuôn mặt trùng với người dùng đã có (thay vì chỉ cảnh báo); mã hóa véc-tơ khuôn mặt hoặc toàn bộ CSDL; bật kiểm tra khóa ngoại; bổ sung cơ chế xác nhận trước khi chuyển hồ sơ.
 - **Đồng bộ mã nguồn và tài liệu:** cập nhật `requirements.txt`, thống nhất thuật ngữ "người dùng" trên giao diện, chuyển giao diện dòng lệnh sang giao diện đồ họa đơn giản cho người dùng phổ thông.
 
 Mục tiêu dài hạn của đề tài là phát triển hệ thống thành một trợ lý giám sát trạng thái gọn nhẹ, chạy trên thiết bị phổ thông, tôn trọng quyền riêng tư, có thể đồng hành cùng người làm việc trước máy tính và tài xế xe công nghệ trong việc duy trì sự tỉnh táo và an toàn.

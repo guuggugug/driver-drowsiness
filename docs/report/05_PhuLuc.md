@@ -539,48 +539,53 @@ sequenceDiagram
 
 ## Phụ lục K - Chi tiết các kịch bản kiểm thử chức năng
 
-Bộ kiểm thử gồm 22 kịch bản thực hiện trên dữ liệu thời gian thực từ webcam. Nhóm A (TC-01 đến TC-11) được chấm điểm tự động bởi `evaluate.py`; tiêu chí Đạt là độ chính xác theo khung hình từ 80% trở lên và cảnh báo đúng yêu cầu. Nhóm B (TC-12 đến TC-22) được đối chiếu bằng quan sát và truy vấn CSDL.
+Bộ kiểm thử gồm 22 kịch bản thực hiện trên dữ liệu thời gian thực từ webcam, trên máy tại Bảng 3.1, với hồ sơ người dùng `le_anh_tu`. Nhóm A (TC-01 đến TC-11) được chấm điểm tự động bởi `evaluate.py`; tiêu chí Đạt là độ chính xác theo khung hình từ 80% trở lên và cảnh báo đúng yêu cầu. Nhóm B (TC-12 đến TC-22) được thực hiện bằng một script trợ lý tự chạy lệnh và tự kiểm tra CSDL trước và sau mỗi kịch bản, ngày 10/12/2026.
 
-| Mã | Kịch bản | Thời lượng / thời gian chuyển | Trạng thái kỳ vọng | Yêu cầu cảnh báo | Độ chính xác khung hình (DK1) | Độ trễ cảnh báo | Kết quả |
-|---|---|---|---|---|---|---|---|
-| TC-01 | Nhìn thẳng, mắt mở bình thường | 20 s / 1,0 s | Tỉnh táo | Không báo buồn ngủ | `[CẦN BỔ SUNG]` | — | `[CẦN BỔ SUNG]` |
-| TC-02 | Chớp mắt bình thường, liên tục | 15 s / 1,0 s | Tỉnh táo | Không báo buồn ngủ | `[CẦN BỔ SUNG]` | — | `[CẦN BỔ SUNG]` |
-| TC-03 | Nhắm mắt hoàn toàn và giữ nguyên | 6 s / 1,5 s | Buồn ngủ | Phải báo buồn ngủ | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
-| TC-04 | Lim dim (mắt hé rất nhỏ) | 8 s / 2,0 s | Buồn ngủ | Phải báo buồn ngủ | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
-| TC-05 | Quay đầu sang trái, mắt mở | 8 s / 1,5 s | Nhìn chỗ khác | Không báo buồn ngủ | `[CẦN BỔ SUNG]` | — | `[CẦN BỔ SUNG]` |
-| TC-06 | Quay đầu sang phải, mắt mở | 8 s / 1,5 s | Nhìn chỗ khác | Không báo buồn ngủ | `[CẦN BỔ SUNG]` | — | `[CẦN BỔ SUNG]` |
-| TC-07 | Cúi nhìn xuống, mắt mở | 8 s / 1,5 s | Tỉnh táo | Không báo buồn ngủ | `[CẦN BỔ SUNG]` | — | `[CẦN BỔ SUNG]` |
-| TC-08 | Ngáp (há miệng to 3–4 giây) | 6 s / 1,5 s | Ngáp | Không báo buồn ngủ | `[CẦN BỔ SUNG]` | — | `[CẦN BỔ SUNG]` |
-| TC-09 | Nói chuyện, cười tự nhiên | 10 s / 1,0 s | Tỉnh táo | Không báo buồn ngủ | `[CẦN BỔ SUNG]` | — | `[CẦN BỔ SUNG]` |
-| TC-10 | Gật gù kèm nhắm mắt | 6 s / 2,0 s | Buồn ngủ | Phải báo buồn ngủ | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
-| TC-11 | Rời khỏi khung hình | 6 s / 2,5 s | Không thấy mặt | Phải báo không thấy mặt | `[CẦN BỔ SUNG]` | — | `[CẦN BỔ SUNG]` |
+| Mã | Kịch bản | Thời lượng / thời gian chuyển | Trạng thái kỳ vọng | Yêu cầu cảnh báo | Độ chính xác khung hình (DK1) | Báo nhầm buồn ngủ (DK1) | Kết quả DK1 | Số điều kiện Đạt (DK1–DK5) |
+|---|---|---|---|---|---|---|---|---|
+| TC-01 | Nhìn thẳng, mắt mở bình thường | 20 s / 1,0 s | Tỉnh táo | Không báo buồn ngủ | 100,0% | 0 | Đạt | 5/5 |
+| TC-02 | Chớp mắt bình thường, liên tục | 15 s / 1,0 s | Tỉnh táo | Không báo buồn ngủ | 64,6% | 4 | Không đạt | 0/5 |
+| TC-03 | Nhắm mắt hoàn toàn và giữ nguyên | 6 s / 1,5 s | Buồn ngủ | Phải báo buồn ngủ | 100,0% | — | Đạt | 5/5 |
+| TC-04 | Lim dim (mắt hé rất nhỏ) | 8 s / 2,0 s | Buồn ngủ | Phải báo buồn ngủ | 100,0% | — | Đạt | 5/5 |
+| TC-05 | Quay đầu sang trái, mắt mở | 8 s / 1,5 s | Nhìn chỗ khác | Không báo buồn ngủ | 100,0% | 1 | Không đạt | 2/5 |
+| TC-06 | Quay đầu sang phải, mắt mở | 8 s / 1,5 s | Nhìn chỗ khác | Không báo buồn ngủ | 63,5% | 0 | Không đạt | 3/5 |
+| TC-07 | Cúi nhìn xuống, mắt mở | 8 s / 1,5 s | Tỉnh táo | Không báo buồn ngủ | 64,0% | 1 | Không đạt | 1/5 |
+| TC-08 | Ngáp (há miệng to 3–4 giây) | 6 s / 1,5 s | Ngáp | Không báo buồn ngủ | 100,0% | 1 | Không đạt | 4/5 |
+| TC-09 | Nói chuyện, cười tự nhiên | 10 s / 1,0 s | Tỉnh táo | Không báo buồn ngủ | 96,6% | 0 | Đạt | 1/5 |
+| TC-10 | Gật gù kèm nhắm mắt | 6 s / 2,0 s | Buồn ngủ | Phải báo buồn ngủ | 100,0% | — | Đạt | 5/5 |
+| TC-11 | Rời khỏi khung hình | 6 s / 2,5 s | Không thấy mặt | Phải báo không thấy mặt | 100,0% | — | Đạt | 4/5 |
+| **Tổng** | | | | | **88,4%** | **7** | **6/11** | **35/55** |
 
-*Bảng K.1. Kịch bản kiểm thử nhóm A (tự động) và kết quả ở điều kiện ánh sáng bình thường*
+*Bảng K.1. Kịch bản kiểm thử nhóm A (tự động) và kết quả*
+
+*Ghi chú:* độ trễ cảnh báo đo được ở TC-03, TC-04, TC-10, TC-11 (0,02–0,40 giây) không được sử dụng vì người kiểm thử đã thực hiện hành động trong thời gian chuẩn bị (xem mục 3.3.2b).
 
 | Mã | Chức năng | Các bước thực hiện | Kết quả kỳ vọng | Kết quả thực tế | Trạng thái |
 |---|---|---|---|---|---|
-| TC-12 | Đăng ký khuôn mặt thành công (FR-01, FR-07) | Chạy `enroll.py --user tv_test`, xoay đầu theo hướng dẫn 10 s, hiệu chỉnh 8 s | Lưu từ 8 véc-tơ trở lên; hồ sơ có mức nền với `base_ver = 3` | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
-| TC-13 | Đăng ký thất bại khi không thấy mặt (FR-01) | Che camera suốt 10 s khi đăng ký | Dừng với thông báo không đủ 8 mẫu; không lưu véc-tơ | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
-| TC-14 | Cảnh báo khuôn mặt trùng (FR-03) | Người đã đăng ký đăng ký lại với tên khác | In cảnh báo trùng kèm tên và điểm tương đồng | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
-| TC-15 | Nhận diện đúng khi khởi động (FR-04) | Người đã đăng ký khởi động `app.py` | Nhận đúng tên; đo tỷ lệ nhận diện đúng bằng `evaluate.py` | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
-| TC-16 | Người lạ dùng hồ sơ mặc định (FR-04) | Người chưa đăng ký khởi động `app.py` | Hiển thị "Nguoi la", dùng hồ sơ `khach` | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
-| TC-17 | Tự chuyển hồ sơ khi đổi người (FR-06, FR-23) | Đổi người đã đăng ký khi đang giám sát | Chuyển hồ sơ sau khoảng 3 s, đọc lời chào, có phiên mới, phiên cũ được đóng | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
-| TC-18 | Hiệu chỉnh lại bằng phím `c` (FR-08) | Nhấn `c` khi đang giám sát | Hiệu chỉnh 8 s; mức nền trong CSDL thay đổi | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
-| TC-19 | Ghi sự kiện cảnh báo (FR-24) | Lần lượt nhắm mắt, quay mặt, ngáp, rời khung hình | Bảng `events` có `drowsy` mức 1 và 2, `distracted`, `yawn`, `no_face` | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
-| TC-20 | Chế độ chỉ dùng luật (FR-11) | Chạy `app.py --model-window "" --model-frame ""`, nhắm mắt | Thanh trạng thái "[rule+MediaPipe]"; vẫn cảnh báo buồn ngủ | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
-| TC-21 | Hiệu năng khi giám sát (AVL, RES) | Giám sát 2 phút | Không đứng hình; ghi FPS, CPU, RAM | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
-| TC-22 | Đóng phiên khi thoát bất thường (FR-23, REL-2) | Đóng cửa sổ dòng lệnh; đóng cửa sổ hình ảnh | Phiên có thời điểm kết thúc trong cả hai trường hợp | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` |
+| TC-12 | Đăng ký khuôn mặt thành công (FR-01, FR-07) | Chạy `enroll.py --user tv_test`, xoay đầu theo hướng dẫn 10 s, hiệu chỉnh 8 s | Lưu từ 8 véc-tơ trở lên; hồ sơ có mức nền với `base_ver = 3` | Lưu 30 véc-tơ; `base_ver = 3`; chương trình kết thúc bình thường | Đạt |
+| TC-13 | Đăng ký thất bại khi không thấy mặt (FR-01) | Che camera suốt 10 s khi đăng ký | Dừng với thông báo không đủ 8 mẫu; không lưu véc-tơ | Thông báo "Chi lay duoc 0 mau - can it nhat 8"; không lưu véc-tơ nào | Đạt |
+| TC-14 | Cảnh báo khuôn mặt trùng (FR-03) | Người đã đăng ký đăng ký lại với tên `tu_ban_sao` | In cảnh báo trùng kèm tên và điểm tương đồng | Cảnh báo trùng với hồ sơ `tv_test`, điểm tương đồng 0,95; việc đăng ký vẫn tiếp tục theo thiết kế | Đạt |
+| TC-15 | Nhận diện đúng khi khởi động (FR-04) | Người dùng `le_anh_tu` khởi động `app.py` | Nhận đúng tên | Nhận đúng `le_anh_tu` (sau khi loại các hồ sơ trùng mặt; lần chạy trước đó không nhận ra do ba hồ sơ cùng một người cạnh tranh) | Đạt |
+| TC-16 | Người lạ dùng hồ sơ mặc định (FR-04) | Người chưa đăng ký khởi động `app.py` | Không nhận ra, dùng hồ sơ `khach` | Thông báo không nhận ra, dùng hồ sơ `khach` | Đạt |
+| TC-17 | Tự chuyển hồ sơ khi đổi người (FR-06, FR-23) | Đổi người đã đăng ký khi đang giám sát | Chuyển hồ sơ sau khoảng 3 s, đọc lời chào, có phiên mới, phiên cũ được đóng | Chưa thực hiện (cần hai người dùng đã đăng ký) | Chưa thực hiện |
+| TC-18 | Hiệu chỉnh lại bằng phím `c` (FR-08) | Nhấn `c` khi đang giám sát | Hiệu chỉnh 8 s; mức nền trong CSDL thay đổi | Mức nền `le_anh_tu` thay đổi: EAR 0,3100 → 0,3409; pitch 0,2928 → 0,3110; hệ số nhắm mắt 0,0391 → 0,0294 | Đạt |
+| TC-19 | Ghi sự kiện cảnh báo (FR-24) | Lần lượt nhắm mắt, quay mặt, ngáp, rời khung hình | Bảng `events` có `drowsy` mức 1 và 2, `distracted`, `yawn`, `no_face` | Cả năm loại sự kiện đều được ghi vào CSDL và các phiên đều được đóng, nhưng nằm ở các lần chạy khác nhau: một phiên có `yawn`, `distracted`; phiên kế tiếp có `drowsy` mức 1 và 2, `yawn`; `no_face` được ghi ở một lần chạy ứng dụng khác trước đó (10:02 cùng ngày). Chưa có một phiên chứa đủ cả năm loại | Đạt (theo đánh giá của người kiểm thử) |
+| TC-20 | Chế độ chỉ dùng luật (FR-11) | Chạy `app.py --model-window "" --model-frame ""`, nhắm mắt | Thông báo chế độ luật; vẫn cảnh báo buồn ngủ | Có thông báo chế độ chỉ dùng MediaPipe; ghi được 2 sự kiện buồn ngủ | Đạt |
+| TC-21 | Hiệu năng khi giám sát (AVL, RES) | Giám sát 2 phút, đo tài nguyên mỗi giây | Không đứng hình; ghi CPU, RAM | 91 mẫu đo; CPU trung bình 3,0%, cao nhất 4,3% tổng 32 luồng; RAM trung bình 465 MB, cao nhất 469 MB; người kiểm thử đánh giá chạy mượt | Đạt |
+| TC-22 | Đóng phiên khi thoát bất thường (FR-23, REL-2) | (a) Đóng cửa sổ dòng lệnh; (b) đóng cửa sổ hình ảnh | Phiên có thời điểm kết thúc trong cả hai trường hợp | (a) Phiên được đóng; (b) phiên được đóng, ứng dụng thoát bình thường | Đạt |
 
 *Bảng K.2. Kịch bản kiểm thử nhóm B (thủ công)*
 
-| Điều kiện | Mã | Số kịch bản Đạt / 11 | Độ chính xác khung hình | Ghi chú |
-|---|---|---|---|---|
-| Ánh sáng bình thường | DK1 | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` | |
-| Đeo kính | DK2 | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` | |
-| Thiếu sáng | DK3 | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` | |
-| Ngược sáng | DK4 | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` | |
-| Ngồi xa camera khoảng 1 m | DK5 | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` | |
-| Người dùng khác | DK6 | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` | |
-| Chỉ dùng luật (so sánh chế độ) | AB | `[CẦN BỔ SUNG]` | `[CẦN BỔ SUNG]` | Cùng người, cùng điều kiện với DK1 |
+| Điều kiện | Mã | Số kịch bản Đạt / 11 | Độ chính xác khung hình | Báo nhầm buồn ngủ | Nhận diện đúng người dùng | FPS đo được | Ghi chú |
+|---|---|---|---|---|---|---|---|
+| Ánh sáng bình thường | DK1 | 6 | 88,4% | 7 | 100% | 23,5 | Chạy lại sau khi loại hồ sơ trùng |
+| Ánh sáng bình thường (lần đầu) | DK1 cũ | 7 | 91,6% | 6 | 91,6% | 28,2 | CSDL còn hồ sơ trùng; không dùng trong tổng hợp |
+| Đeo kính | DK2 | 7 | 86,2% | 4 | 88,4% | 28,7 | Nhận diện đo khi còn hồ sơ trùng |
+| Thiếu sáng | DK3 | 9 | 95,7% | 4 | 81,0% | 27,0 | Nhận diện đo khi còn hồ sơ trùng |
+| Ngược sáng | DK4 | 6 | 97,2% | 6 | 30,9% | 22,9 | Nhận diện đo khi còn hồ sơ trùng |
+| Ngồi xa camera khoảng 1 m | DK5 | 7 | 84,5% | 7 | 63,7% | 23,4 | Nhận diện đo khi còn hồ sơ trùng |
+| Người dùng khác | DK6 | — | — | — | — | — | Chưa thực hiện |
+| Chỉ dùng luật (so sánh chế độ) | AB | 6 | 95,3% | 6 | 13,4% | 30,1 | Chạy sau DK5; nhận diện đo khi còn hồ sơ trùng |
+| **Tổng hợp DK1–DK5** | | **35/55** | **90,3%** | **28** | | | |
 
 *Bảng K.3. Tổng hợp kết quả nhóm A theo điều kiện kiểm thử*
