@@ -3,6 +3,7 @@ Thu tu uu tien: model_window.joblib > model_frame.joblib > luat EAR/MAR co ban.
 Phim: q=thoat  c=hieu chinh lai
 """
 import argparse
+import atexit
 import collections
 import os
 import time
@@ -168,6 +169,30 @@ if base is None:
 
 det        = D.Detector(mode, model, args)
 sid        = db.new_session(con, usr["id"], "monitor")
+
+
+# ─── Luon dong phien khi thoat (ke ca loi, Ctrl+C, dong cua so dong lenh) ────
+def _close_current_session(*_):
+    try:
+        db.end_session_fresh(sid)   # doc sid hien tai (co the doi khi chuyen tai xe)
+    except Exception:
+        pass
+
+
+atexit.register(_close_current_session)
+if os.name == "nt":
+    import ctypes
+    _CTRL_CLOSE, _CTRL_LOGOFF, _CTRL_SHUTDOWN = 2, 5, 6
+    _HandlerT = ctypes.WINFUNCTYPE(ctypes.c_int, ctypes.c_uint)
+
+    def _on_console_event(event):
+        if event in (_CTRL_CLOSE, _CTRL_LOGOFF, _CTRL_SHUTDOWN):
+            _close_current_session()
+        return 0   # de Windows tiep tuc xu ly mac dinh (ket thuc tien trinh)
+
+    _console_handler = _HandlerT(_on_console_event)   # giu tham chieu, tranh bi thu hoi
+    ctypes.windll.kernel32.SetConsoleCtrlHandler(_console_handler, True)
+
 seen_name, seen_score = (user_name if user_name in gallery else None), 0.0
 name_votes = collections.deque(maxlen=5)     # lam muot ten hien thi (5 lan nhan dien ~5s)
 switch_votes = collections.deque(maxlen=3)   # 3 lan lien tiep thay nguoi khac -> doi ho so
@@ -294,6 +319,9 @@ while True:
 
     k = cv2.waitKey(1) & 0xFF
     if k == ord("q"):
+        break
+    # Nguoi dung bam nut X dong cua so hinh anh -> thoat dung cach (dong phien)
+    if cv2.getWindowProperty("Drowsiness Monitor", cv2.WND_PROP_VISIBLE) < 1:
         break
     if k == ord("c"):
         base = F.run_calibration(cap, tracker)

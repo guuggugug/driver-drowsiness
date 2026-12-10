@@ -101,6 +101,17 @@ def end_session(con, sid):
     con.commit()
 
 
+def end_session_fresh(sid):
+    """Dong phien bang ket noi RIENG (goi duoc tu luong khac, vd khi dong cua so dong lenh).
+    Chi ghi neu phien chua duoc dong."""
+    con = sqlite3.connect(DB_PATH, timeout=3)
+    try:
+        con.execute("UPDATE sessions SET ended=? WHERE id=? AND ended IS NULL", (time.time(), sid))
+        con.commit()
+    finally:
+        con.close()
+
+
 def add_samples(con, rows):
     """rows: (session_id, t, ear_n, mar, dpitch, roll, yaw, blink, jaw, label)"""
     con.executemany("INSERT INTO samples(session_id,t,ear_n,mar,dpitch,roll,yaw,blink,jaw,label) "

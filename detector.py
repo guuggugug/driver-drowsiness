@@ -49,6 +49,10 @@ def load_model(model_window="model_window.joblib", model_frame="model_frame.jobl
             if getattr(mdl, "n_features_in_", nfeat) != nfeat:
                 print(f"Bo qua {path}: model cu (khac bo dac trung) -> hay chay lai train.py")
                 continue
+            # Model luu tu train.py voi n_jobs=-1; khi du doan TUNG mau, chi phi chia luong
+            # lon hon tinh toan (~45 ms/lan) -> chay 1 luong nhanh hon ~4-5 lan.
+            if hasattr(mdl, "n_jobs"):
+                mdl.n_jobs = 1
             return m, mdl
     return "rule", None
 

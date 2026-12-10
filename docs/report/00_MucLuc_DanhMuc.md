@@ -1,0 +1,172 @@
+# DANH MỤC CÁC BẢNG, ĐỒ THỊ, SƠ ĐỒ, HÌNH ẢNH
+
+*Danh mục được sinh tự động từ chú thích trong các chương. Số trang được cập nhật sau khi dàn trang trong Word (References → Update Table).*
+
+- Bảng 1.1. Các công nghệ và thư viện sử dụng trong hệ thống
+- Bảng 1.2. Mười tám đặc trưng cửa sổ thời gian
+- Bảng 1.3. Bảng tổng hợp và so sánh các chức năng chính của từng hệ thống
+- Bảng 2.1. Tổng hợp rào cản và nhu cầu của người dùng
+- Bảng 2.2. Danh sách các quy trình nghiệp vụ cốt lõi
+- Bảng 2.3. Đặc tả quy trình đăng ký người dùng và hiệu chỉnh
+- Bảng 2.4. Đặc tả quy trình giám sát và cảnh báo thời gian thực
+- Bảng 2.5. Đặc tả quy trình thu thập dữ liệu và huấn luyện mô hình
+- Bảng 2.6. Danh sách các yêu cầu chức năng
+- Bảng 2.7. Danh sách các yêu cầu phi chức năng
+- Hình 2.1. Sơ đồ ca sử dụng tổng quát của hệ thống
+- Bảng 2.8. Đặc tả ca sử dụng giám sát buồn ngủ thời gian thực
+- Bảng 2.9. Đặc tả ca sử dụng đăng ký khuôn mặt
+- Hình 2.2. Biểu đồ hoạt động xử lý một khung hình trong tiến trình giám sát
+- Hình 2.3. Biểu đồ hoạt động đăng ký người dùng và hiệu chỉnh
+- Hình 2.4. Sơ đồ kiến trúc tổng thể của hệ thống
+- Hình 2.5. Sơ đồ quy trình trích xuất đặc trưng và nhận diện người dùng
+- Hình 2.6. Biểu đồ tuần tự tiến trình giám sát thời gian thực
+- Hình 2.7. Biểu đồ tuần tự tiến trình huấn luyện mô hình
+- Hình 2.8. Biểu đồ lớp của hệ thống
+- Bảng 2.10. Mối quan hệ giữa các lớp đối tượng
+- Hình 2.9. Sơ đồ mô hình thực thể liên kết
+- Bảng 2.11. Mối quan hệ giữa các thực thể
+- Bảng 2.12. Cấu trúc bảng users
+- Bảng 2.13. Cấu trúc bảng sessions
+- Bảng 2.14. Cấu trúc bảng samples
+- Bảng 2.15. Cấu trúc bảng faces
+- Bảng 3.1. Thông số môi trường phần cứng
+- Bảng 3.2. Môi trường phần mềm và các công cụ hỗ trợ
+- Bảng 3.3. Thành phần triển khai và dung lượng
+- Hình 3.1. Giao diện màn hình đăng ký khuôn mặt
+- Hình 3.2. Giao diện màn hình hiệu chỉnh mắt 8 giây
+- Hình 3.3. Giao diện nhận diện người dùng khi khởi động
+- Hình 3.4. Giao diện giám sát ở trạng thái tỉnh táo
+- Hình 3.5. Giao diện cảnh báo buồn ngủ mức 1
+- Hình 3.6. Giao diện báo động buồn ngủ mức 2
+- Hình 3.7. Giao diện cảnh báo ngáp
+- Hình 3.8. Giao diện nhắc nhìn về phía trước và cảnh báo không thấy khuôn mặt
+- Hình 3.9. Giao diện thu thập dữ liệu
+- Hình 3.10. Kết quả dòng lệnh khi nạp bộ dữ liệu YawDD
+- Hình 3.11. Kết quả dòng lệnh của chương trình huấn luyện
+- Hình 3.12. Giao diện công cụ kiểm thử theo kịch bản
+- Hình 3.13. Báo cáo report.md sinh ra sau một lần kiểm thử
+- Hình 3.14. Dữ liệu bảng events xem bằng DB Browser for SQLite
+- Bảng 3.4. Tổng hợp kết quả kiểm thử chức năng tiêu biểu
+- Bảng 3.5. Tổng hợp số liệu thực nghiệm về độ chính xác và hiệu quả của hệ thống
+- Bảng 3.6. Kết quả đo lường hiệu năng các tác vụ chính
+- Bảng A.1. Chân dung người dùng đại diện 1: Sinh viên học tập trước máy tính
+- Bảng A.2. Chân dung người dùng đại diện 2: Người làm việc văn phòng
+- Bảng A.3. Chân dung người dùng đại diện 3: Tài xế xe công nghệ
+- Bảng A.4. Bản đồ hành trình người dùng qua các giai đoạn sử dụng
+- Bảng B.1. Ma trận chức năng theo vai trò người dùng
+- Bảng C.1. Danh sách câu chuyện người dùng
+- Bảng D.1. Danh sách các quy trình nghiệp vụ khác
+- Bảng D.2. Đặc tả quy trình nạp bộ dữ liệu YawDD
+- Bảng D.3. Đặc tả quy trình nạp bộ dữ liệu NTHU-DDD
+- Bảng D.4. Đặc tả quy trình kiểm thử tự động theo kịch bản
+- Bảng F.1. Đặc tả UC-02: Hiệu chỉnh mắt
+- Bảng F.2. Đặc tả UC-04: Nhận diện người dùng
+- Bảng F.3. Đặc tả UC-05: Nhận cảnh báo
+- Bảng F.4. Đặc tả UC-06: Thu thập dữ liệu từ webcam
+- Bảng F.5. Đặc tả UC-07: Nạp bộ dữ liệu công khai
+- Bảng F.6. Đặc tả UC-08: Huấn luyện mô hình
+- Bảng F.7. Đặc tả UC-09: Kiểm thử tự động theo kịch bản
+- Bảng F.8. Đặc tả UC-10: Tổng hợp báo cáo kiểm thử
+- Hình G.1. Biểu đồ hoạt động huấn luyện mô hình
+- Hình G.2. Biểu đồ hoạt động kiểm thử tự động theo kịch bản
+- Hình H.1. Biểu đồ tuần tự đăng ký khuôn mặt và hiệu chỉnh
+- Hình H.2. Biểu đồ tuần tự nạp bộ dữ liệu YawDD
+- Hình H.3. Biểu đồ tuần tự kiểm thử tự động theo kịch bản
+- Bảng I.1. Cấu trúc bảng events
+- Bảng I.2. Cấu trúc tệp mô hình đã huấn luyện
+- Bảng I.3. Cấu trúc tệp dataset_frames.csv (xuất bởi train.py)
+- Bảng I.4. Cấu trúc tệp dataset_windows.csv (xuất bởi train.py)
+- Bảng I.5. Cấu trúc tệp frames.csv (xuất bởi evaluate.py)
+- Bảng K.1. Kịch bản kiểm thử nhóm A (tự động) và kết quả ở điều kiện ánh sáng bình thường
+- Bảng K.2. Kịch bản kiểm thử nhóm B (thủ công)
+- Bảng K.3. Tổng hợp kết quả nhóm A theo điều kiện kiểm thử
+
+---
+
+# MỤC LỤC
+
+- **LỜI CAM ĐOAN**
+- **LỜI CẢM ƠN**
+- **BẢNG CÁC KÝ HIỆU, CHỮ VIẾT TẮT**
+- **DANH MỤC CÁC BẢNG, ĐỒ THỊ, SƠ ĐỒ, HÌNH ẢNH**
+- **MỤC LỤC**
+- **PHẦN MỞ ĐẦU**
+  - 1. Lý do chọn đề tài
+  - 2. Mục đích nghiên cứu
+  - 3. Đối tượng và phạm vi nghiên cứu
+  - 4. Ý nghĩa khoa học và thực tiễn của đề tài
+- **CHƯƠNG 1: TỔNG QUAN VỀ HỆ THỐNG**
+  - 1.1. Tổng quan về phân tích trạng thái khuôn mặt và giám sát buồn ngủ bằng thị giác máy tính
+    - 1.1.1. Khái niệm và đặc điểm
+    - 1.1.2. Thực trạng và nhu cầu ứng dụng công nghệ hiện nay
+  - 1.2. Các công nghệ và thuật toán cốt lõi
+    - 1.2.1. Tổng quan các công nghệ sử dụng
+    - 1.2.2. Mô hình điểm mốc khuôn mặt MediaPipe Face Landmarker
+    - 1.2.3. Các đặc trưng hình học: EAR, MAR và tư thế đầu
+    - 1.2.4. Chỉ số PERCLOS và đặc trưng cửa sổ thời gian
+    - 1.2.5. Hiệu chỉnh cá nhân hóa và chuẩn hóa đặc trưng
+    - 1.2.6. Thuật toán phân loại Extra Trees
+    - 1.2.7. Nhận diện khuôn mặt bằng mô hình SFace
+    - 1.2.8. Cơ chế làm mượt và vùng trễ trong ra quyết định thời gian thực
+    - 1.2.9. Các bộ dữ liệu công khai được sử dụng
+  - 1.3. Khảo sát các hệ thống tương tự
+  - Tiểu kết chương 1
+- **CHƯƠNG 2: PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG**
+  - 2.1. Phương pháp luận và quy trình phát triển
+    - 2.1.1. Phương pháp phân tích và thiết kế hướng đối tượng
+    - 2.1.2. Phương pháp thiết kế lấy người dùng làm trung tâm
+    - 2.1.3. Các quy tắc và nguyên lý kiến trúc tuân thủ
+  - 2.2. Phân tích yêu cầu hệ thống
+    - 2.2.1. Phân tích người dùng và nhu cầu
+    - 2.2.2. Phân tích vai trò người dùng và câu chuyện người dùng
+    - 2.2.3. Xác định quy trình nghiệp vụ
+    - 2.2.4. Yêu cầu chức năng
+    - 2.2.5. Yêu cầu phi chức năng
+  - 2.3. Phân tích chức năng và luồng hoạt động
+    - 2.3.1. Biểu đồ ca sử dụng
+    - 2.3.2. Biểu đồ hoạt động
+  - 2.4. Thiết kế hệ thống
+    - 2.4.1. Kiến trúc hệ thống
+    - 2.4.2. Thiết kế quy trình trích xuất đặc trưng và nhận diện người dùng
+    - 2.4.3. Thiết kế bộ quyết định trạng thái và cảnh báo
+    - 2.4.4. Biểu đồ tuần tự
+    - 2.4.5. Biểu đồ lớp
+  - 2.5. Thiết kế cơ sở dữ liệu
+    - 2.5.1. Thiết kế mô hình thực thể liên kết
+    - 2.5.2. Thiết kế các bảng dữ liệu vật lý
+  - Tiểu kết chương 2
+- **CHƯƠNG 3: CÀI ĐẶT, THỰC NGHIỆM VÀ ĐÁNH GIÁ KẾT QUẢ**
+  - 3.1. Môi trường và công cụ phát triển
+    - 3.1.1. Môi trường phần cứng và phần mềm
+    - 3.1.2. Triển khai hệ thống
+  - 3.2. Kết quả cài đặt hệ thống và giao diện người dùng
+    - 3.2.1. Chức năng đăng ký khuôn mặt và hiệu chỉnh
+    - 3.2.2. Chức năng nhận diện người dùng và tự chuyển hồ sơ
+    - 3.2.3. Chức năng giám sát thời gian thực
+    - 3.2.4. Chức năng cảnh báo đa kênh
+    - 3.2.5. Chức năng thu thập dữ liệu từ webcam
+    - 3.2.6. Chức năng nạp bộ dữ liệu công khai
+    - 3.2.7. Chức năng huấn luyện mô hình
+    - 3.2.8. Chức năng kiểm thử tự động theo kịch bản
+    - 3.2.9. Chức năng lưu trữ và tra cứu dữ liệu
+  - 3.3. Thực nghiệm và đánh giá
+    - 3.3.1. Kiểm thử chức năng
+    - 3.3.2. Đánh giá độ chính xác và hiệu quả của hệ thống
+    - 3.3.3. Đánh giá hiệu năng và bảo mật hệ thống
+  - Tiểu kết chương 3
+- **KẾT LUẬN**
+  - 1. Những kết quả đạt được
+  - 2. Những hạn chế của hệ thống
+  - 3. Hướng phát triển trong tương lai
+- **DANH MỤC TÀI LIỆU THAM KHẢO**
+- **PHỤ LỤC**
+  - Phụ lục A - Chân dung người dùng và Bản đồ hành trình người dùng
+  - Phụ lục B - Ma trận chức năng theo vai trò người dùng
+  - Phụ lục C - Danh sách câu chuyện người dùng
+  - Phụ lục D - Chi tiết quy trình nghiệp vụ khác
+  - Phụ lục E - Yêu cầu phi chức năng chi tiết
+  - Phụ lục F - Chi tiết các kịch bản ca sử dụng
+  - Phụ lục G - Biểu đồ hoạt động bổ sung
+  - Phụ lục H - Biểu đồ tuần tự bổ sung
+  - Phụ lục I - Chi tiết các bảng dữ liệu vật lý
+  - Phụ lục K - Chi tiết các kịch bản kiểm thử chức năng

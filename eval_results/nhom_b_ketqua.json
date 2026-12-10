@@ -1,0 +1,52 @@
+{
+  "12": {
+    "trang_thai": "Đạt",
+    "ket_qua": "Luu 30 vec-to khuon mat; base_ver = 3; ma thoat 0",
+    "luc": "10/12/2026 09:54"
+  },
+  "13": {
+    "trang_thai": "Đạt",
+    "ket_qua": "Chi lay duoc 0 mau - can it nhat 8. Kiem tra anh sang/camera roi thu lai.; so vec-to da luu = 0",
+    "luc": "10/12/2026 09:55"
+  },
+  "14": {
+    "trang_thai": "Đạt",
+    "ket_qua": "Canh bao trung voi 'tv_test', diem tuong dong 0.95",
+    "luc": "10/12/2026 09:56"
+  },
+  "15": {
+    "trang_thai": "Đạt",
+    "ket_qua": "Ky vong 'le_anh_tu', ung dung nhan la 'le_anh_tu'",
+    "luc": "10/12/2026 10:00"
+  },
+  "16": {
+    "trang_thai": "Đạt",
+    "ket_qua": "Ung dung nhan la 'KHONG'",
+    "luc": "10/12/2026 10:03"
+  },
+  "18": {
+    "trang_thai": "Đạt",
+    "ket_qua": "Ho so 'le_anh_tu': truoc (0.3100, 0.2928, 0.0391) -> sau (0.3409, 0.3110, 0.0294). Ghi chu: 19",
+    "luc": "10/12/2026 10:03"
+  },
+  "19": {
+    "trang_thai": "Không đạt",
+    "ket_qua": "Su kien ghi duoc: [('drowsy', 1), ('drowsy', 2), ('yawn', 1)]; con thieu: [('distracted', 1), ('no_face', 1)]; phien da dong: 1/1. Ghi chu: 20",
+    "luc": "10/12/2026 10:05"
+  },
+  "20": {
+    "trang_thai": "Đạt",
+    "ket_qua": "Thong bao che do luat: co; so su kien buon ngu ghi duoc: 2",
+    "luc": "10/12/2026 10:06"
+  },
+  "21": {
+    "trang_thai": "Đạt",
+    "ket_qua": "91 mau; CPU (% tong may, 32 luong): TB 3.0%, cao nhat 4.3%; RAM: TB 465 MB, cao nhat 469 MB; nguoi kiem thu danh gia muot: co",
+    "luc": "10/12/2026 10:08"
+  },
+  "22": {
+    "trang_thai": "Đạt",
+    "ket_qua": "(a) dong cua so dong lenh: 1 phien moi, da dong: 1; (b) dong cua so hinh anh: 1 phien moi, da dong: 1, ma thoat 0",
+    "luc": "10/12/2026 10:10"
+  }
+}
