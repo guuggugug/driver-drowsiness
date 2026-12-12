@@ -1,0 +1,43 @@
+# Backend web — Python 3.10+ (moi truong ao RIENG: backend/.venv)
+#
+# Cai dat (2 lenh, theo dung thu tu):
+#   pip install -r requirements.txt
+#   pip install --no-deps -r requirements-mediapipe.txt
+#
+# Ly do tach mediapipe: goi mediapipe tren PyPI khai bao phu thuoc opencv-contrib-python (ban co
+# GUI) -> xung dot voi opencv-python-headless dung cho server. Ta cai mediapipe khong kem phu
+# thuoc va liet ke cac phu thuoc that su can o duoi.
+
+# ── Web ──
+fastapi>=0.115
+uvicorn[standard]>=0.30
+websockets>=12
+python-multipart>=0.0.9
+python-dotenv>=1.0
+
+# ── Database ──
+sqlalchemy>=2.0
+psycopg[binary]>=3.2
+alembic>=1.13
+
+# ── Xac thuc ──
+bcrypt>=4.1
+PyJWT>=2.8
+
+# ── CV & AI ──
+opencv-python-headless>=4.8
+numpy
+scikit-learn==1.9.1        # trung phien ban da dung de train model_window.joblib (joblib/pickle)
+joblib
+# phu thuoc that su cua mediapipe (tru opencv-contrib-python)
+absl-py
+certifi
+flatbuffers
+protobuf
+attrs
+sounddevice
+matplotlib                 # mediapipe import luc nap (chay headless voi backend Agg)
+
+# ── Tuy chon: model bieu cam tu huan luyen trong backend/models/ ──
+# torch>=2.2              # .pt / .pth
+# tensorflow>=2.15        # .h5 / .keras
