@@ -6,7 +6,7 @@
 
 #### a) Môi trường phần cứng
 
-Hệ thống được phát triển, huấn luyện và đo hiệu năng trên máy tính có cấu hình trong Bảng 3.1. Thông số được đọc trực tiếp từ hệ điều hành. Hệ thống không sử dụng GPU: mọi tính toán (MediaPipe, SFace, Extra Trees) đều chạy trên CPU.
+Hệ thống được phát triển, huấn luyện và đo hiệu năng trên máy tính có cấu hình trong Bảng 3.1. Thông số được đọc trực tiếp từ hệ điều hành. Hệ thống không sử dụng GPU: mọi tính toán (MediaPipe, SFace, Extra Trees) đều chạy trên CPU. Máy chủ web, PostgreSQL và trình duyệt của phiên bản web cũng chạy trên chính máy này.
 
 | Thành phần | Thông số |
 |---|---|
@@ -27,6 +27,10 @@ Hệ thống được phát triển, huấn luyện và đo hiệu năng trên m
 | scikit-learn 1.9.1, NumPy 2.5.4, pandas 3.1.1, joblib 1.6.0 | Huấn luyện, đánh giá mô hình; xử lý dữ liệu; lưu mô hình |
 | SQLite (thư viện chuẩn `sqlite3`) | Cơ sở dữ liệu cục bộ `monitor.db` |
 | pygame-ce 2.5.8, pyttsx3 2.99, Pillow 13.0.0 | Âm thanh, giọng nói tiếng Việt, vẽ chữ Unicode |
+| FastAPI 0.166.0, Uvicorn 0.56.0, SQLAlchemy 2.1.10, Alembic 1.20.1 (môi trường ảo `backend/.venv`) | Máy chủ của phiên bản web |
+| Node.js 26.13.0, React 18.3.1, Vite 5.4.21, Tailwind CSS 3.4.19, Recharts 2.15.4 | Xây dựng giao diện web |
+| Docker 29.9.2, PostgreSQL 16 | Cơ sở dữ liệu của phiên bản web |
+| Swagger UI (tích hợp trong FastAPI, đường dẫn `/docs`) | Tra cứu và thử REST API |
 | Visual Studio Code | Soạn thảo và gỡ lỗi mã nguồn |
 | Git và GitHub | Quản lý phiên bản mã nguồn |
 | DB Browser for SQLite | Tra cứu dữ liệu trong `monitor.db` |
@@ -36,7 +40,9 @@ Hệ thống được phát triển, huấn luyện và đo hiệu năng trên m
 
 ### 3.1.2. Triển khai hệ thống
 
-Hệ thống được triển khai theo mô hình **ứng dụng cục bộ chạy trên một máy tính**, không có máy chủ. Quy trình cài đặt gồm các bước:
+#### a) Phiên bản desktop
+
+Phiên bản desktop được triển khai theo mô hình **ứng dụng cục bộ chạy trên một máy tính**, không có máy chủ. Quy trình cài đặt gồm các bước:
 
 1. Sao chép mã nguồn từ kho Git về máy.
 2. Tạo môi trường ảo Python `.venv` và cài đặt thư viện bằng lệnh `pip install -r requirements.txt`.
@@ -55,13 +61,28 @@ Bảng 3.3 liệt kê các thành phần cần có trên máy khi triển khai c
 | `model_frame.joblib` | Thư mục dự án | 176,4 MB | Huấn luyện bằng `train.py` |
 | `monitor.db` | Thư mục dự án | 11,3 MB (tại thời điểm báo cáo) | Sinh ra khi sử dụng |
 
-*Bảng 3.3. Thành phần triển khai và dung lượng*
+*Bảng 3.3. Thành phần triển khai và dung lượng của phiên bản desktop*
 
 *Ghi chú:* thông báo trong mã nguồn khi tải `face_landmarker.task` ghi dung lượng khoảng 50 MB, trong khi tệp thực tế là 3,6 MB. Tệp `model_frame.joblib` có dung lượng lớn do chứa 300 cây quyết định huấn luyện trên hơn 124 nghìn mẫu. Mô hình này chỉ là phương án dự phòng, vì ứng dụng ưu tiên dùng `model_window.joblib`.
 
+#### b) Phiên bản web
+
+Phiên bản web được triển khai ở **môi trường phát triển trên một máy**, chưa đưa lên máy chủ công khai. Mã nguồn gồm khoảng 2.900 dòng Python ở `backend/` và 2.500 dòng JavaScript ở `frontend/src/`. Các bước triển khai:
+
+1. Khởi động PostgreSQL bằng `docker compose up -d`. Cổng CSDL chỉ mở cho địa chỉ nội bộ `127.0.0.1`.
+2. Tạo môi trường ảo `backend/.venv`, cài `requirements.txt`, sau đó cài MediaPipe riêng bằng `requirements-mediapipe.txt` với tùy chọn `--no-deps` để tránh xung đột giữa `opencv-contrib-python` và `opencv-python-headless`.
+3. Sao chép `backend/.env.example` thành `backend/.env` và đặt khóa bí mật `JWT_SECRET_KEY`. Tệp `.env` không được đưa vào kho Git.
+4. Chạy `python scripts/init_db.py` để tạo năm bảng bằng Alembic; thêm `--create-admin` để tạo tài khoản quản trị.
+5. Chạy máy chủ bằng Uvicorn ở cổng 8000.
+6. Trong `frontend/`, chạy `npm install` rồi `npm run dev`, sau đó mở `http://localhost:5173`. Máy chủ phát triển của Vite chuyển tiếp `/api` và `/ws` sang cổng 8000. Lệnh `npm run build` tạo bản phát hành; nhóm đã kiểm tra lệnh này chạy thành công.
+
+**Điều kiện truy cập camera:** trình duyệt chỉ cho phép trang web mở camera khi trang được tải qua HTTPS hoặc `localhost`. Vì vậy, để dùng từ điện thoại hoặc máy khác, cần cấu hình HTTPS cho máy chủ. Cấu hình hiện tại chưa có phần này.
+
 ## 3.2. Kết quả cài đặt hệ thống và giao diện người dùng
 
-Giao diện của hệ thống là cửa sổ hiển thị hình ảnh camera kèm thông tin vẽ chồng lên, có tiêu đề "Drowsiness Monitor", và cửa sổ dòng lệnh hiển thị thông báo vận hành. Các mục dưới đây trình bày kết quả cài đặt theo từng chức năng.
+Các mục 3.2.1 đến 3.2.9 trình bày phiên bản desktop, các mục 3.2.10 đến 3.2.14 trình bày phiên bản web.
+
+Giao diện của phiên bản desktop là cửa sổ hiển thị hình ảnh camera kèm thông tin vẽ chồng lên, có tiêu đề "Drowsiness Monitor", và cửa sổ dòng lệnh hiển thị thông báo vận hành.
 
 ### 3.2.1. Chức năng đăng ký khuôn mặt và hiệu chỉnh
 
@@ -161,21 +182,71 @@ Phân bố 65 sự kiện cảnh báo ghi nhận trong 19 phiên giám sát th�
 
 [CHÈN ẢNH GIAO DIỆN: Hình 3.14. Dữ liệu bảng events xem bằng DB Browser for SQLite]
 
+### 3.2.10. Đăng ký, đăng nhập và điều hướng trên web
+
+Trang đăng ký yêu cầu tên, email, mật khẩu và nhập lại mật khẩu; lỗi được kiểm tra ngay trên giao diện và kiểm tra lại ở máy chủ. Đăng ký thành công thì người dùng được đăng nhập luôn. Khi đăng nhập sai, máy chủ trả cùng một thông báo cho trường hợp sai email và sai mật khẩu, để không làm lộ email nào đã đăng ký.
+
+Sau khi đăng nhập, thanh điều hướng có bốn mục: "Giám sát trực tiếp", "Thống kê & Biểu đồ", "Lịch sử phiên", "Tài xế & Khuôn mặt". Phần tài khoản hiển thị tên, email, nhãn "Đã hiệu chỉnh" hoặc "Chưa hiệu chỉnh", và nhãn "Admin" với quản trị viên. Trên màn hình hẹp, thanh bên được thay bằng thanh trên cùng với nút mở menu.
+
+[CHÈN ẢNH GIAO DIỆN: Hình 3.15. Giao diện trang đăng nhập và đăng ký (ghép hai trang)]
+
+[CHÈN ẢNH GIAO DIỆN: Hình 3.16. Giao diện web trên màn hình hẹp (thu nhỏ cửa sổ trình duyệt, menu đang mở)]
+
+### 3.2.11. Giám sát trực tiếp trên trình duyệt
+
+Trang giám sát gồm hai phần:
+
+- **Phần hình ảnh:** video từ camera hiển thị dạng gương, phía trên là lớp Canvas vẽ khung khuôn mặt kèm tên, viền hai mắt (xanh khi mở, đỏ khi nhắm) và viền miệng (vàng khi ngáp). Khi có cảnh báo, khung hình nháy cam (mức 1) hoặc đỏ (mức 2) và hiện dải chữ. Nội dung câu cảnh báo, tần số và chu kỳ bíp giống phiên bản desktop (mục 3.2.4).
+- **Phần thông tin:** trạng thái và độ tin cậy; năm thanh chỉ số (nhắm mắt, há miệng, MAR, pitch, yaw) kèm ngưỡng; FPS và độ trễ; kết quả đối chiếu khuôn mặt; mô hình đang dùng; các cảnh báo gần đây.
+
+Các nút điều khiển gồm bắt đầu, dừng, hiệu chỉnh lại, bật/tắt âm thanh và thử âm báo. Trình duyệt chỉ cho phát âm thanh sau thao tác của người dùng, nên hệ thống kích hoạt âm thanh ngay khi người dùng bấm "Bắt đầu giám sát". Khi dừng, trang hiển thị tóm tắt gồm thời gian giám sát, tỷ lệ tỉnh táo và số cảnh báo.
+
+[CHÈN ẢNH GIAO DIỆN: Hình 3.17. Giao diện giám sát trực tiếp trên trình duyệt ở trạng thái tỉnh táo]
+
+[CHÈN ẢNH GIAO DIỆN: Hình 3.18. Giao diện cảnh báo buồn ngủ mức 2 trên trình duyệt]
+
+### 3.2.12. Đăng ký khuôn mặt và hiệu chỉnh trên web
+
+Trang "Tài xế & Khuôn mặt" chụp khoảng 30 ảnh trong 10 giây theo 5 hướng nhìn, mỗi hướng 2 giây, rồi khoảng 32 ảnh trong 8 giây để hiệu chỉnh. Trang có khung oval căn khuôn mặt và thanh tiến độ. Máy chủ trích véc-tơ, yêu cầu tối thiểu 8 mẫu, báo số ảnh không thấy mặt và cảnh báo nếu khuôn mặt giống tài khoản khác. Thẻ hồ sơ hiển thị số mẫu và các giá trị mức nền. Quản trị viên chọn được người dùng cần cập nhật.
+
+[CHÈN ẢNH GIAO DIỆN: Hình 3.19. Giao diện đăng ký khuôn mặt và hiệu chỉnh trên web]
+
+### 3.2.13. Thống kê và lịch sử phiên
+
+Trang thống kê có bộ lọc 24 giờ, 7 ngày, 30 ngày, với bốn chỉ số: tổng số phiên, tổng số cảnh báo, số lần buồn ngủ mức nguy hiểm và tỷ lệ tập trung (thời gian tỉnh táo chia cho tổng thời gian giám sát). Bốn biểu đồ gồm: diễn biến tỷ lệ thời gian buồn ngủ và sao nhãng, số cảnh báo theo thời gian, phân bố loại cảnh báo và tổng cảnh báo theo loại.
+
+Trang lịch sử liệt kê 15 phiên mỗi trang. Khi chọn một phiên, trang hiển thị thời lượng, tỷ lệ tỉnh táo, FPS trung bình, biểu đồ cảnh báo theo phút và danh sách cảnh báo lọc được theo loại. Ở cả hai trang, quản trị viên có thêm bộ lọc theo người dùng.
+
+[CHÈN ẢNH GIAO DIỆN: Hình 3.20. Giao diện trang thống kê và biểu đồ]
+
+[CHÈN ẢNH GIAO DIỆN: Hình 3.21. Giao diện lịch sử phiên và chi tiết cảnh báo]
+
+### 3.2.14. Máy chủ và giao diện lập trình
+
+Máy chủ cung cấp 16 điểm cuối REST và một điểm cuối WebSocket (Phụ lục I), kèm trang tài liệu Swagger. Khi PostgreSQL chưa sẵn sàng, máy chủ vẫn khởi động, trả mã 503 cho các yêu cầu cần CSDL và tự kết nối lại. Khi khởi động, máy chủ đóng các phiên giám sát bị bỏ dở ở lần chạy trước.
+
+Ba điểm cuối chưa được giao diện sử dụng là mở phiên, đóng phiên bằng REST và thông tin hệ thống, vì WebSocket tự quản lý phiên.
+
 ## 3.3. Thực nghiệm và đánh giá
 
 ### 3.3.1. Kiểm thử chức năng
 
-Kiểm thử chức năng nhằm xác minh hệ thống được cài đặt đúng các yêu cầu tại mục 2.2.4, trên dữ liệu thời gian thực từ webcam. Bộ kiểm thử gồm 22 kịch bản, chia làm hai nhóm:
+Kiểm thử chức năng nhằm xác minh hệ thống được cài đặt đúng các yêu cầu tại mục 2.2.4, trên dữ liệu thời gian thực từ webcam. Bộ kiểm thử gồm 38 kịch bản, chia làm ba nhóm:
 
 - **Nhóm A, TC-01 đến TC-11 (kiểm thử tự động):** trùng với 11 kịch bản cài sẵn trong `evaluate.py` (mã `TC01` đến `TC11`). Kết quả được chấm tự động theo khung hình và theo cảnh báo.
 - **Nhóm B, TC-12 đến TC-22 (kiểm thử thủ công):** kiểm tra đăng ký, nhận diện, chuyển hồ sơ, hiệu chỉnh lại, ghi CSDL, các chế độ dự đoán và xử lý lỗi. Kết quả được đối chiếu bằng quan sát và truy vấn CSDL.
+- **Nhóm C, TC-23 đến TC-38 (phiên bản web):** kiểm tra tài khoản, phân quyền, giám sát qua WebSocket, lưu trữ và xử lý lỗi. TC-23 đến TC-36 kiểm tra máy chủ bằng một chương trình khách tự động; TC-37 và TC-38 kiểm tra giao diện trên trình duyệt.
 
 **Tiêu chí đạt cho nhóm A** (theo cài đặt của `evaluate.py`):
 
 1. Độ chính xác theo khung hình (tính sau thời gian chuyển trạng thái) từ 80% trở lên.
 2. Cảnh báo đúng yêu cầu: kịch bản "phải cảnh báo" thì có cảnh báo đúng loại; kịch bản "không được cảnh báo" thì không có lần cảnh báo buồn ngủ nào.
 
-Nhóm A được chạy ở năm điều kiện DK1 đến DK5 với cùng một người dùng (hồ sơ `le_anh_tu`), cùng lần chạy so sánh chế độ AB; điều kiện DK6 (người dùng thứ hai) chưa thực hiện. Nhóm B đã thực hiện 10 trên 11 kịch bản; TC-17 cần hai người dùng đã đăng ký nên chưa thực hiện. Bảng 3.4 tổng hợp 5 kịch bản tiêu biểu; kết quả nhóm A trong bảng lấy ở điều kiện DK1. Toàn bộ 22 kịch bản được trình bày tại Phụ lục K.
+Nhóm A được chạy ở năm điều kiện DK1 đến DK5 với cùng một người dùng (hồ sơ `le_anh_tu`), cùng lần chạy so sánh chế độ AB; điều kiện DK6 (người dùng thứ hai) chưa thực hiện. Nhóm B đã thực hiện 10 trên 11 kịch bản; TC-17 cần hai người dùng đã đăng ký nên chưa thực hiện.
+
+**Nhóm C** được thực hiện ngày 12/12/2026 trên máy chủ thật với một CSDL PostgreSQL tạm. Chương trình khách gửi khung hình giống trình duyệt (chiều ngang 480 điểm ảnh, JPEG chất lượng 0,7, chỉ gửi khung hình mới khi đã nhận kết quả). Nguồn hình là video YawDD thư mục `Dash`, không phải webcam. Kết quả, 14 trên 14 kịch bản phía máy chủ đạt yêu cầu. Hai kịch bản trên trình duyệt (TC-37, TC-38) chưa thực hiện. Nhóm C xác minh **chức năng** của phiên bản web, không đo độ chính xác nhận biết trạng thái.
+
+Bảng 3.4 tổng hợp các kịch bản tiêu biểu; kết quả nhóm A trong bảng lấy ở điều kiện DK1. Toàn bộ 38 kịch bản được trình bày tại Phụ lục K.
 
 | Kịch bản | Dữ liệu đầu vào | Quy trình thực hiện và kết quả kỳ vọng | Kết quả |
 |---|---|---|---|
@@ -184,10 +255,15 @@ Nhóm A được chạy ở năm điều kiện DK1 đến DK5 với cùng một
 | TC-08: Ngáp | Há miệng to, giữ 3–4 giây | Kỳ vọng: trạng thái "ngáp"; không có cảnh báo buồn ngủ | Độ chính xác khung hình 100% nhưng phát sinh 1 lần cảnh báo buồn ngủ. **Không đạt.** Đạt 4 trên 5 điều kiện |
 | TC-09: Nói chuyện, cười | Nói chuyện và cười tự nhiên 10 giây | Kỳ vọng: trạng thái "tỉnh táo"; không nhận nhầm là ngáp; không có cảnh báo buồn ngủ | Độ chính xác khung hình 96,6%; không nhận nhầm là ngáp; không có cảnh báo. **Đạt.** Đạt 1 trên 5 điều kiện |
 | TC-22: Đóng phiên khi thoát bất thường | Ứng dụng đang giám sát; (a) đóng cửa sổ dòng lệnh, (b) đóng cửa sổ hình ảnh | Kỳ vọng: phiên giám sát có thời điểm kết thúc trong cả hai trường hợp | (a) 1 phiên mới, đã đóng; (b) 1 phiên mới, đã đóng, ứng dụng thoát bình thường. **Đạt** |
+| TC-27: Giới hạn dữ liệu theo tài khoản (web) | Hai tài khoản `driver`; tài khoản này yêu cầu dữ liệu và hồ sơ của tài khoản kia | Kỳ vọng: máy chủ từ chối | Bốn yêu cầu thống kê, phiên, sự kiện, hiệu chỉnh trả mã 403; chi tiết phiên trả mã 404. **Đạt** |
+| TC-32: Ghi sự kiện khi giám sát qua web | Gửi video có ngáp, sau đó là khung hình đen | Kỳ vọng: sự kiện trong CSDL trùng với cảnh báo đã trả về | 3 sự kiện `yawn` và 1 sự kiện `no_face`, trùng khớp hoàn toàn. **Đạt** |
+| TC-36: Mất CSDL khi đang giám sát qua web | Tắt PostgreSQL trong lúc gửi khung hình | Kỳ vọng: vẫn trả kết quả, báo lỗi lưu trữ, tự phục hồi khi CSDL hoạt động lại | Nhận tiếp 272 kết quả và 1 thông báo lỗi ghi; REST trả mã 503, kết nối mới bị đóng với mã 1013; phục hồi khi CSDL chạy lại. **Đạt** |
 
 *Bảng 3.4. Tổng hợp kết quả kiểm thử chức năng tiêu biểu*
 
 ### 3.3.2. Đánh giá độ chính xác và hiệu quả của hệ thống
+
+Các số liệu trong mục này đo trên **phiên bản desktop**. Phiên bản web dùng cùng thuật toán, ngưỡng và tệp mô hình, nhưng có tốc độ khung hình thấp hơn và ảnh được nén JPEG, nên các số liệu này **không được suy ra** cho phiên bản web. `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM: độ chính xác của phiên bản web với webcam trên trình duyệt]`
 
 Độ chính xác được đánh giá ở hai cấp: cấp **mô hình** trên dữ liệu bộ dữ liệu công khai, và cấp **hệ thống hoàn chỉnh** trên dữ liệu thời gian thực từ webcam.
 
@@ -263,7 +339,7 @@ Nhóm thực hiện thêm **thí nghiệm so sánh chế độ**: chạy cùng b
 | CPU khi giám sát 2 phút (% tổng 32 luồng, TC-21) | | trung bình 3,0%, cao nhất 4,3% | |
 | Bộ nhớ khi giám sát 2 phút (TC-21) | | trung bình 465 MB, cao nhất 469 MB | |
 
-*Bảng 3.6. Kết quả đo lường hiệu năng các tác vụ chính*
+*Bảng 3.6. Kết quả đo lường hiệu năng các tác vụ chính của phiên bản desktop*
 
 **Phân tích và tối ưu.** Ở lần đo đầu, định vị khuôn mặt bằng MediaPipe chỉ tốn khoảng 8 ms, trong khi bước dự đoán bằng mô hình Extra Trees chiếm phần lớn thời gian (khoảng 44 ms), giới hạn tốc độ xử lý ở mức khoảng 19 khung hình/giây, thấp hơn tốc độ 30 khung hình/giây thông thường của webcam.
 
@@ -274,17 +350,44 @@ Nhóm xác định nguyên nhân: hai mô hình được lưu với tham số `n
 
 Từ kết quả này, hàm `load_model()` được bổ sung bước đặt `n_jobs = 1` khi nạp mô hình. Điều chỉnh này không thay đổi kết quả dự đoán, vì số luồng chỉ ảnh hưởng đến cách phân chia tính toán. Ở phiên bản hiện tại, tổng thời gian xử lý mỗi khung hình giảm từ 52,37 ms xuống 18,60 ms (khoảng 2,8 lần), và trần tốc độ xử lý khoảng 54 khung hình/giây đã vượt tốc độ của webcam.
 
+**Hiệu năng phiên bản web.** Nhóm đo bằng chương trình khách của nhóm kịch bản C trên cùng một máy, nên số liệu không gồm độ trễ mạng thực tế và thời gian vẽ của trình duyệt. Chương trình khách giới hạn tốc độ gửi ở khoảng 15 khung hình/giây như giao diện thật.
+
+| Chỉ số | 1 luồng camera (40 giây) | 4 luồng đồng thời (30 giây) |
+|---|---|---|
+| Tốc độ khung hình mỗi luồng | 12,8 khung hình/giây | 10,6–10,7 khung hình/giây |
+| Thời gian xử lý trên máy chủ, trung bình | 22,2 ms | 77,9–78,9 ms |
+| Thời gian xử lý trên máy chủ, phân vị 95% | 31,2 ms | 107,8–113,0 ms |
+| Thời gian từ khi gửi ảnh đến khi nhận kết quả, trung bình | 24,7 ms | 87,9–89,4 ms |
+| Thời gian từ khi gửi ảnh đến khi nhận kết quả, phân vị 95% | 34,2 ms | 122,6–126,7 ms |
+| Dung lượng trung bình mỗi ảnh JPEG | 22,6 KB | 21,8–25,2 KB |
+
+*Bảng 3.7. Kết quả đo hiệu năng máy chủ của phiên bản web*
+
+Với một luồng, việc truyền qua WebSocket chỉ cộng thêm khoảng 2,5 ms so với thời gian xử lý. Khi có bốn luồng, thời gian xử lý tăng khoảng 3,5 lần do các luồng cùng tranh chấp CPU, nhưng vẫn giữ được trên 10 khung hình/giây, phù hợp với giới hạn bốn luồng mặc định.
+
+**Ảnh hưởng của tốc độ khung hình đến bộ quyết định.** Các ngưỡng cảnh báo buồn ngủ tính theo giây nên không phụ thuộc FPS. Ngược lại, cửa sổ đặc trưng và bộ làm mượt tính theo số khung hình. Ở 12,8 khung hình/giây, cửa sổ 45 khung hình dài khoảng 3,5 giây, so với 1,5 giây ở 30 khung hình/giây; bộ làm mượt 10 khung hình dài khoảng 0,8 giây. Trạng thái trên web vì vậy có thể đổi chậm hơn phiên bản desktop. Đây là điểm cần đánh giá và hiệu chỉnh riêng.
+
 #### b) Bảo mật và quyền riêng tư
+
+Đối với **phiên bản desktop**:
 
 - **Xử lý cục bộ:** sau lần tải mô hình đầu tiên, hệ thống không kết nối mạng. Hình ảnh camera chỉ tồn tại trong bộ nhớ trong lúc xử lý, không được lưu ra đĩa.
 - **Dữ liệu sinh trắc học:** chỉ véc-tơ 128 chiều được lưu trong bảng `faces`, không lưu ảnh khuôn mặt. Tuy nhiên tệp `monitor.db` không được mã hóa, và bất kỳ ai có quyền đọc tệp trên máy đều đọc được các véc-tơ này.
 - **Truy vấn an toàn:** mọi câu lệnh SQL có dữ liệu đầu vào đều dùng tham số hóa (dấu `?`), tránh tấn công chèn mã SQL qua tên người dùng. Riêng câu lệnh nâng cấp lược đồ dùng chuỗi định dạng, nhưng chỉ với tên bảng và tên cột cố định trong mã nguồn.
-- **Không có xác thực:** hệ thống không có tài khoản hay phân quyền; người dùng có thể chỉ định hồ sơ bất kỳ bằng tham số `--user`. Điều này chấp nhận được với ứng dụng cá nhân nhưng cần bổ sung nếu triển khai cho nhiều người.
+- **Không có xác thực:** người dùng có thể chỉ định hồ sơ bất kỳ bằng tham số `--user`. Điều này chấp nhận được với ứng dụng cá nhân; nhu cầu nhiều người dùng được đáp ứng bằng phiên bản web.
+
+Đối với **phiên bản web**:
+
+- **Xác thực và phân quyền:** mọi REST API chứa dữ liệu đều yêu cầu JWT; WebSocket kiểm tra token trước khi tạo phiên. Quyền được kiểm tra ở máy chủ, không dựa vào giao diện. Các kịch bản TC-25 đến TC-28 xác nhận cơ chế này.
+- **Mật khẩu:** chỉ lưu giá trị băm bcrypt, không lưu mật khẩu gốc.
+- **Hình ảnh:** khung hình rời khỏi thiết bị của người dùng để gửi đến máy chủ, chỉ tồn tại trong bộ nhớ và không được ghi ra đĩa. Khi triển khai thật cần dùng HTTPS để mã hóa đường truyền.
+- **Truy vấn an toàn:** SQLAlchemy tham số hóa giá trị đầu vào; khóa ngoại và ràng buộc vai trò được cưỡng chế ở CSDL.
+- **Các điểm chưa đáp ứng:** chưa giới hạn số lần đăng nhập sai; chưa có đổi hoặc khôi phục mật khẩu, thu hồi token và xóa tài khoản; token được lưu trong `localStorage` nên có thể bị đọc nếu trang bị chèn mã độc; token của WebSocket nằm trên đường dẫn nên có thể xuất hiện trong nhật ký máy chủ; véc-tơ khuôn mặt chưa được mã hóa.
 
 ## Tiểu kết chương 3
 
-Chương 3 đã trình bày kết quả cài đặt đầy đủ các chức năng theo thiết kế: đăng ký khuôn mặt và hiệu chỉnh, nhận diện và tự chuyển hồ sơ, giám sát thời gian thực, cảnh báo đa kênh, thu thập và nạp dữ liệu, huấn luyện, kiểm thử tự động và lưu trữ.
+Chương 3 đã trình bày kết quả cài đặt đầy đủ các chức năng theo thiết kế: đăng ký khuôn mặt và hiệu chỉnh, nhận diện và tự chuyển hồ sơ, giám sát thời gian thực, cảnh báo đa kênh, thu thập và nạp dữ liệu, huấn luyện, kiểm thử tự động và lưu trữ ở phiên bản desktop; tài khoản, giám sát trên trình duyệt, thống kê và lịch sử ở phiên bản web.
 
 Trên tập kiểm tra tách theo phiên, mô hình cửa sổ đạt F1 0,98 cho lớp ngáp, nhưng kết quả này mang tính lạc quan do cách gán nhãn tự động. Phép đo hiệu năng đã phát hiện điểm nghẽn ở bước dự đoán của mô hình; sau khi điều chỉnh số luồng dự đoán, tổng thời gian xử lý mỗi khung hình giảm từ khoảng 52 ms xuống khoảng 19 ms. Lỗi không đóng phiên khi tắt cửa sổ dòng lệnh cũng đã được khắc phục và kiểm chứng.
 
-Kiểm thử trên dữ liệu thời gian thực ở năm điều kiện cho độ chính xác theo khung hình 90,3%, phát hiện đủ 100% kịch bản buồn ngủ và rời vị trí, nhận diện đúng người dùng 100% sau khi loại hồ sơ trùng; 10 trên 11 kịch bản kiểm thử thủ công đạt yêu cầu. Điểm yếu chính là báo nhầm buồn ngủ khi chớp mắt liên tục, cười hoặc cúi nhìn, với precision trạng thái buồn ngủ 66,3%. Các kết quả này là căn cứ để tổng kết đóng góp, hạn chế và hướng phát triển của đề tài trong phần Kết luận.
+Kiểm thử trên dữ liệu thời gian thực ở năm điều kiện cho độ chính xác theo khung hình 90,3%, phát hiện đủ 100% kịch bản buồn ngủ và rời vị trí, nhận diện đúng người dùng 100% sau khi loại hồ sơ trùng; 10 trên 11 kịch bản kiểm thử thủ công đạt yêu cầu. Ở phiên bản web, 14 trên 14 kịch bản phía máy chủ đạt yêu cầu và máy chủ giữ được trên 10 khung hình/giây với bốn luồng đồng thời; giao diện trên trình duyệt và độ chính xác với webcam chưa được kiểm thử. Điểm yếu chính là báo nhầm buồn ngủ khi chớp mắt liên tục, cười hoặc cúi nhìn, với precision trạng thái buồn ngủ 66,3%. Các kết quả này là căn cứ để tổng kết đóng góp, hạn chế và hướng phát triển của đề tài trong phần Kết luận.

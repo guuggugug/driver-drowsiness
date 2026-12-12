@@ -33,7 +33,7 @@ Các chân dung người dùng dưới đây là **giả định thiết kế**,
 | Mục tiêu | Được nhắc nghỉ ngơi khi có dấu hiệu mệt mỏi thực sự, không chỉ dựa trên số giờ làm việc |
 | Khó khăn | Thiết bị giám sát chuyên dụng đắt, chủ yếu dành cho doanh nghiệp vận tải; điều kiện ánh sáng thay đổi liên tục |
 | Kỳ vọng với hệ thống | Cảnh báo bằng âm thanh, giọng nói vì không thể nhìn màn hình; không báo nhầm khi quay đầu quan sát; chạy trên điện thoại |
-| Mức độ đáp ứng hiện tại | Đã có: cảnh báo âm thanh, giọng nói; xử lý quay đầu. Chưa có: phiên bản di động, camera hồng ngoại, kiểm thử trên phương tiện (thuộc hướng phát triển) |
+| Mức độ đáp ứng hiện tại | Đã có: cảnh báo âm thanh, giọng nói; xử lý quay đầu. Có phiên bản web nhưng chưa có HTTPS để dùng camera điện thoại. Chưa có: ứng dụng di động, camera hồng ngoại, kiểm thử trên phương tiện (thuộc hướng phát triển) |
 
 *Bảng A.3. Chân dung người dùng đại diện 3: Tài xế xe công nghệ*
 
@@ -45,13 +45,13 @@ Các chân dung người dùng dưới đây là **giả định thiết kế**,
 | Bắt đầu mệt mỏi | Ngáp, mắt lim dim | Cảnh báo ngáp, cảnh báo buồn ngủ mức 1 | Có thể không để ý màn hình | Âm thanh và giọng nói tiếng Việt |
 | Buồn ngủ rõ | Nhắm mắt kéo dài, gật gù | Báo động mức 2 | Nguy cơ cao | Tiếng bíp tần số cao, nhịp dày; viền đỏ |
 | Thay đổi môi trường | Đổi chỗ ngồi, đổi ánh sáng, đổi người | Phím `c`, tự chuyển hồ sơ | Ngưỡng cũ không còn phù hợp | Hiệu chỉnh lại nhanh 8 giây; tự nhận diện người mới |
-| Kết thúc | Thoát ứng dụng | Phím `q` hoặc đóng cửa sổ | Muốn lưu lại lịch sử | Phiên và sự kiện được lưu trong `monitor.db` |
+| Kết thúc | Thoát ứng dụng | Phím `q` hoặc đóng cửa sổ | Muốn lưu lại lịch sử | Phiên và sự kiện được lưu trong `monitor.db`; ở phiên bản web xem lại được trên trang thống kê và lịch sử |
 
 *Bảng A.4. Bản đồ hành trình người dùng qua các giai đoạn sử dụng*
 
 ## Phụ lục B - Ma trận chức năng theo vai trò người dùng
 
-Hệ thống không có cơ chế tài khoản và phân quyền: mọi chương trình đều chạy với quyền của người sử dụng máy tính. Ma trận dưới đây thể hiện **phạm vi chức năng dành cho từng vai trò theo mục đích sử dụng**, không phải quyền truy cập được hệ thống cưỡng chế.
+Phiên bản desktop không có cơ chế tài khoản và phân quyền: mọi chương trình đều chạy với quyền của người sử dụng máy tính. Bảng B.1 thể hiện **phạm vi chức năng dành cho từng vai trò theo mục đích sử dụng**, không phải quyền truy cập được hệ thống cưỡng chế.
 
 | Nhóm chức năng | Chương trình | Người dùng | Người vận hành |
 |---|---|---|---|
@@ -65,7 +65,20 @@ Hệ thống không có cơ chế tài khoản và phân quyền: mọi chương
 | Kiểm thử theo kịch bản, tổng hợp báo cáo | `evaluate.py` | — | ✓ |
 | Tra cứu, dọn dẹp CSDL | DB Browser for SQLite (công cụ ngoài) | — | ✓ |
 
-*Bảng B.1. Ma trận chức năng theo vai trò người dùng*
+*Bảng B.1. Ma trận chức năng theo vai trò của phiên bản desktop*
+
+Ở phiên bản web, quyền truy cập được máy chủ kiểm soát theo vai trò lưu trong tài khoản.
+
+| Chức năng | REST API hoặc WebSocket | Khách (chưa đăng nhập) | `driver` | `admin` |
+|---|---|---|---|---|
+| Đăng ký, đăng nhập | `/api/auth/register`, `/api/auth/login` | ✓ | ✓ | ✓ |
+| Giám sát trên trình duyệt | `/ws/monitor` | ✗ | Tài khoản của mình | Tài khoản của mình |
+| Đăng ký khuôn mặt, hiệu chỉnh | `/api/users/{name}/enroll`, `/calibrate` | ✗ | Của mình | Mọi người dùng |
+| Xem danh sách người dùng | `/api/users` | ✗ | Chỉ hồ sơ của mình | Tất cả |
+| Xem thống kê, phiên, sự kiện | `/api/stats/*`, `/api/sessions`, `/api/events` | ✗ | Của mình | Tất cả, lọc theo người dùng |
+| Tạo tài khoản quản trị | Dòng lệnh `init_db.py --create-admin` | ✗ | ✗ | Người có quyền trên máy chủ |
+
+*Bảng B.2. Ma trận phân quyền của phiên bản web*
 
 ## Phụ lục C - Danh sách câu chuyện người dùng
 
@@ -91,6 +104,13 @@ Hệ thống không có cơ chế tài khoản và phân quyền: mọi chương
 | US-18 | Người vận hành | Là người vận hành, tôi muốn chạy bộ kịch bản kiểm thử có chấm điểm tự động để so sánh các cấu hình một cách khách quan. | FR-30, FR-31 |
 | US-19 | Người vận hành | Là người vận hành, tôi muốn tổng hợp kết quả kiểm thử ở nhiều điều kiện ánh sáng và nhiều người để đánh giá độ ổn định. | FR-32 |
 | US-20 | Người vận hành | Là người vận hành, tôi muốn CSDL cũ được tự nâng cấp khi cập nhật phần mềm để không mất dữ liệu đã thu. | FR-25 |
+| US-21 | Người dùng (web) | Là người dùng, tôi muốn có tài khoản riêng để dữ liệu của tôi không bị người khác xem. | FR-33 đến FR-36 |
+| US-22 | Người dùng (web) | Là người dùng, tôi muốn giám sát ngay trên trình duyệt để không phải cài môi trường Python. | FR-37, FR-38 |
+| US-23 | Người dùng (web) | Là người dùng, tôi muốn đăng ký khuôn mặt và hiệu chỉnh có hướng dẫn trên web để tự làm được. | FR-39, FR-40 |
+| US-24 | Người dùng (web) | Là người dùng, tôi muốn hệ thống tự kết nối lại khi mạng chập chờn để việc giám sát không bị gián đoạn lâu. | FR-41 |
+| US-25 | Người dùng (web) | Là người dùng, tôi muốn xem biểu đồ và lịch sử cảnh báo để biết mình thường mệt lúc nào. | FR-42, FR-43 |
+| US-26 | Quản trị viên | Là quản trị viên, tôi muốn xem thống kê của từng người dùng để phát hiện người thường xuyên mệt mỏi. | FR-36, FR-42 |
+| US-27 | Quản trị viên | Là quản trị viên, tôi muốn gắn thêm mô hình mới mà không phải sửa phần giám sát. | FR-44 |
 
 *Bảng C.1. Danh sách câu chuyện người dùng*
 
@@ -98,9 +118,9 @@ Hệ thống không có cơ chế tài khoản và phân quyền: mọi chương
 
 | STT | Tên quy trình | Mục tiêu quy trình |
 |---|---|---|
-| QT4 | Quy trình nạp bộ dữ liệu YawDD | Chuyển video YawDD thành các đoạn mẫu có nhãn tỉnh táo/nói chuyện và ngáp, chuẩn hóa cùng thang với dữ liệu webcam |
-| QT5 | Quy trình nạp bộ dữ liệu NTHU-DDD | Chuyển ảnh theo thư mục lớp hoặc video kèm tệp nhãn thành mẫu có nhãn |
-| QT6 | Quy trình kiểm thử tự động theo kịch bản | Chạy bộ kịch bản có hướng dẫn, ghi kết quả từng khung hình và sinh báo cáo chỉ số |
+| QT5 | Quy trình nạp bộ dữ liệu YawDD | Chuyển video YawDD thành các đoạn mẫu có nhãn tỉnh táo/nói chuyện và ngáp, chuẩn hóa cùng thang với dữ liệu webcam |
+| QT6 | Quy trình nạp bộ dữ liệu NTHU-DDD | Chuyển ảnh theo thư mục lớp hoặc video kèm tệp nhãn thành mẫu có nhãn |
+| QT7 | Quy trình kiểm thử tự động theo kịch bản | Chạy bộ kịch bản có hướng dẫn, ghi kết quả từng khung hình và sinh báo cáo chỉ số |
 
 *Bảng D.1. Danh sách các quy trình nghiệp vụ khác*
 
@@ -147,7 +167,7 @@ Hệ thống không có cơ chế tài khoản và phân quyền: mọi chương
 
 ## Phụ lục E - Yêu cầu phi chức năng chi tiết
 
-Mỗi yêu cầu được ghi kèm hiện trạng đáp ứng trong phiên bản hiện tại.
+Mỗi yêu cầu được ghi kèm hiện trạng đáp ứng. Trừ các mục ghi rõ "web", hiện trạng được đánh giá trên phiên bản desktop.
 
 ### 1. Yêu cầu bảo mật (SEC)
 
@@ -155,6 +175,8 @@ Mỗi yêu cầu được ghi kèm hiện trạng đáp ứng trong phiên bản
 - **SEC-2:** Hệ thống phải dùng câu lệnh tham số hóa cho mọi truy vấn có dữ liệu đầu vào. *Hiện trạng: đáp ứng.*
 - **SEC-3:** Hệ thống chỉ được nạp mô hình từ các tệp trong thư mục dự án và kiểm tra số đặc trưng đầu vào trước khi dùng. *Hiện trạng: đáp ứng; lưu ý định dạng `joblib` có thể thực thi mã khi nạp, nên chỉ được dùng tệp mô hình do nhóm tự huấn luyện.*
 - **SEC-4:** Hệ thống nên bảo vệ tệp CSDL khỏi truy cập trái phép. *Hiện trạng: chưa đáp ứng; tệp không mã hóa, không có xác thực.*
+- **SEC-5 (web):** Máy chủ phải xác thực và kiểm tra quyền ở mọi yêu cầu dữ liệu, chỉ lưu mật khẩu đã băm. *Hiện trạng: đáp ứng (TC-23 đến TC-28).*
+- **SEC-6 (web):** Đường truyền phải được mã hóa và đăng nhập sai nhiều lần phải bị giới hạn. *Hiện trạng: chưa đáp ứng.*
 
 ### 2. Yêu cầu về tính khả dụng và hiệu suất (AVL)
 
@@ -162,6 +184,7 @@ Mỗi yêu cầu được ghi kèm hiện trạng đáp ứng trong phiên bản
 - **AVL-2:** Cảnh báo buồn ngủ mức 1 phải xuất hiện trong khoảng 1–1,5 giây kể từ khi mắt nhắm. *Hiện trạng: thiết kế đặt ngưỡng 1,0 giây; độ trễ thực tế đo bằng TC-03, TC-04, TC-10.*
 - **AVL-3:** Thao tác chậm (đọc giọng nói) không được chặn vòng lặp xử lý. *Hiện trạng: đáp ứng; chạy ở luồng nền.*
 - **AVL-4:** Bộ quyết định phải bắt đầu đưa ra dự đoán theo cửa sổ khi có tối thiểu 15 khung hình (khoảng 0,5 giây). *Hiện trạng: đáp ứng.*
+- **AVL-5 (web):** Máy chủ phải phục vụ đồng thời bốn luồng camera với ít nhất 10 khung hình/giây mỗi luồng. *Hiện trạng: đáp ứng khi đo trên cùng một máy (Bảng 3.7).*
 
 ### 3. Yêu cầu về tính tin cậy và phục hồi (REL)
 
@@ -170,6 +193,8 @@ Mỗi yêu cầu được ghi kèm hiện trạng đáp ứng trong phiên bản
 - **REL-3:** Khi hiệu chỉnh hoặc đăng ký thất bại, hệ thống phải báo lỗi rõ ràng và không lưu dữ liệu không hợp lệ. *Hiện trạng: đáp ứng.*
 - **REL-4:** Nâng cấp phần mềm không được làm mất dữ liệu đã thu. *Hiện trạng: đáp ứng nhờ `_migrate()`.*
 - **REL-5:** Khi mất khuôn mặt ngắn hạn (dưới 0,5 giây), hệ thống không được xóa lịch sử đang theo dõi. *Hiện trạng: đáp ứng.*
+- **REL-6 (web):** Khi mất kết nối mạng, trình duyệt phải tự kết nối lại và máy chủ phải đóng phiên cũ. *Hiện trạng: phía máy chủ đáp ứng (TC-34); phía trình duyệt đã cài đặt, chưa kiểm thử.*
+- **REL-7 (web):** Khi mất CSDL, cảnh báo phải tiếp tục hoạt động. *Hiện trạng: đáp ứng (TC-36); sự kiện phát sinh trong thời gian này không được lưu lại.*
 
 ### 4. Yêu cầu về khả năng sử dụng (USE)
 
@@ -177,6 +202,7 @@ Mỗi yêu cầu được ghi kèm hiện trạng đáp ứng trong phiên bản
 - **USE-2:** Thông báo, cảnh báo trên giao diện và giọng nói phải bằng tiếng Việt. *Hiện trạng: đáp ứng một phần; thanh trạng thái, dải cảnh báo và giọng nói bằng tiếng Việt có dấu; một số chữ phụ và thông báo dòng lệnh là tiếng Việt không dấu.*
 - **USE-3:** Giao diện phải thể hiện được hệ thống đang thấy gì (khuôn mặt, mắt mở/nhắm, trạng thái). *Hiện trạng: đáp ứng.*
 - **USE-4:** Trạng thái hiển thị không được dao động liên tục. *Hiện trạng: đáp ứng nhờ bỏ phiếu và vùng trễ.*
+- **USE-5 (web):** Giao diện phải dùng được trên nhiều kích thước màn hình. *Hiện trạng: đã cài đặt bố cục thích ứng; chưa kiểm thử trên điện thoại (TC-38).*
 
 ### 5. Yêu cầu về khả năng bảo trì và mở rộng (EXT)
 
@@ -190,12 +216,14 @@ Mỗi yêu cầu được ghi kèm hiện trạng đáp ứng trong phiên bản
 - **COM-1:** Chạy trên Windows 64-bit với webcam thông thường. *Hiện trạng: đáp ứng; chưa hỗ trợ hệ điều hành khác do đường dẫn phông chữ và tệp `.bat`.*
 - **COM-2:** Tương thích với cả MediaPipe Tasks API và FaceMesh thế hệ cũ. *Hiện trạng: đáp ứng; chế độ cũ không có blendshape.*
 - **COM-3:** Tệp cấu hình thư viện phải khớp với môi trường thực tế. *Hiện trạng: chưa đáp ứng; `requirements.txt` ghi `numpy<2` trong khi môi trường dùng NumPy 2.5.4.*
+- **COM-4 (web):** Chạy được trên trình duyệt hỗ trợ `getUserMedia`, WebSocket và Web Audio. *Hiện trạng: đã cài đặt; chưa kiểm thử trên nhiều trình duyệt (TC-37).*
 
 ### 7. Yêu cầu về quyền riêng tư và bảo vệ dữ liệu (PRI)
 
 - **PRI-1:** Không lưu ảnh hoặc video từ webcam. *Hiện trạng: đáp ứng.*
 - **PRI-2:** Chỉ lưu véc-tơ đặc trưng khuôn mặt và các chỉ số số học cần thiết. *Hiện trạng: đáp ứng.*
 - **PRI-3:** Người dùng có thể xóa dữ liệu khuôn mặt của mình. *Hiện trạng: đáp ứng một phần; chạy lại đăng ký sẽ ghi đè mẫu cũ, xóa hoàn toàn cần thao tác trên CSDL.*
+- **PRI-4 (web):** Máy chủ không được lưu khung hình nhận từ trình duyệt. *Hiện trạng: đáp ứng.*
 
 ### 8. Yêu cầu sử dụng tài nguyên (RES)
 
@@ -203,10 +231,11 @@ Mỗi yêu cầu được ghi kèm hiện trạng đáp ứng trong phiên bản
 - **RES-2:** Nhận diện lại danh tính thưa (khoảng 1 giây một lần). *Hiện trạng: đáp ứng.*
 - **RES-3:** Ghi dữ liệu theo lô để giảm thao tác đĩa. *Hiện trạng: đáp ứng (lô 100 mẫu khi thu dữ liệu).*
 - **RES-4:** Nạp dữ liệu song song có giới hạn số tiến trình. *Hiện trạng: đáp ứng (mặc định tối đa 8 tiến trình, bằng một nửa số luồng CPU).*
+- **RES-5 (web):** Máy chủ phải giới hạn số luồng camera và kích thước ảnh. *Hiện trạng: đáp ứng (4 luồng; ảnh tối đa 2.000.000 byte, cạnh dài được thu về 960 điểm ảnh).*
 
 ## Phụ lục F - Chi tiết các kịch bản ca sử dụng
 
-Đặc tả UC-01 và UC-03 được trình bày tại Bảng 2.9 và Bảng 2.8. Phụ lục này trình bày các ca sử dụng còn lại.
+Đặc tả UC-01, UC-03 và UC-13 được trình bày tại Bảng 2.10, Bảng 2.9 và Bảng 2.11. Phụ lục này trình bày các ca sử dụng còn lại.
 
 | Thuộc tính | Chi tiết |
 |---|---|
@@ -267,7 +296,7 @@ Mỗi yêu cầu được ghi kèm hiện trạng đáp ứng trong phiên bản
 | Mô tả | Nạp YawDD hoặc NTHU-DDD từ ổ đĩa vào CSDL dưới dạng mẫu có nhãn. |
 | Tiền điều kiện | Bộ dữ liệu đã được tải và giải nén trên máy. |
 | Hậu điều kiện | Các phiên `yawdd:...`, `nthu_img:...` hoặc `nthu_vid:...` cùng mẫu được lưu. |
-| Luồng chính | Theo Quy trình QT4 (Bảng D.2) đối với YawDD và QT5 (Bảng D.3) đối với NTHU-DDD. |
+| Luồng chính | Theo Quy trình QT5 (Bảng D.2) đối với YawDD và QT6 (Bảng D.3) đối với NTHU-DDD. |
 | Luồng thay thế | Chạy thử `--dry-run` để kiểm tra trước; dùng `--map` khi không đoán được nhãn; dùng `--rebuild` để nạp lại YawDD từ đầu. |
 | Luồng ngoại lệ | E1. Không tìm thấy video hoặc ảnh trong thư mục: thông báo kiểm tra đường dẫn.<br>E2. Video có quá ít khung hình thấy mặt, ảnh không đọc được: bỏ qua và báo số lượng bị bỏ qua. |
 
@@ -280,7 +309,7 @@ Mỗi yêu cầu được ghi kèm hiện trạng đáp ứng trong phiên bản
 | Mô tả | Huấn luyện mô hình khung hình và mô hình cửa sổ từ toàn bộ mẫu trong CSDL. |
 | Tiền điều kiện | CSDL có mẫu hợp lệ (có hệ số nhắm mắt) với ít nhất 2 nhãn. |
 | Hậu điều kiện | Tệp `model_frame.joblib`, `model_window.joblib`, `dataset_frames.csv`, `dataset_windows.csv` được ghi mới. |
-| Luồng chính | Theo Quy trình 3, bước B6 đến B10 (Bảng 2.5) và biểu đồ tuần tự Hình 2.7. |
+| Luồng chính | Theo Quy trình 3, bước B6 đến B10 (Bảng 2.5) và biểu đồ tuần tự Hình 2.9. |
 | Luồng thay thế | Có dưới 3 phiên: bỏ qua đánh giá tách riêng, vẫn huấn luyện; không có phiên liên tục đủ 45 khung hình: chỉ huấn luyện mô hình khung hình. |
 | Luồng ngoại lệ | E1. Không có mẫu mới: dừng với thông báo thu dữ liệu trước.<br>E2. Mẫu nhãn buồn ngủ có mắt mở gần bằng mẫu tỉnh táo: in cảnh báo nghi ngờ gán nhãn sai. |
 
@@ -293,7 +322,7 @@ Mỗi yêu cầu được ghi kèm hiện trạng đáp ứng trong phiên bản
 | Mô tả | Chạy bộ 11 kịch bản, chấm điểm tự động và sinh báo cáo. |
 | Tiền điều kiện | Webcam hoạt động; hồ sơ kiểm thử đã có mức nền (hoặc sẽ hiệu chỉnh). |
 | Hậu điều kiện | Thư mục `eval_results/<thời gian>_<điều kiện>/` chứa `frames.csv` và `report.md`. |
-| Luồng chính | Theo Quy trình QT6 (Bảng D.4). |
+| Luồng chính | Theo Quy trình QT7 (Bảng D.4). |
 | Luồng thay thế | `--only TC03,TC05`: chỉ chạy các kịch bản chỉ định; `--expect-name none`: kiểm tra trường hợp người lạ; truyền tham số ngưỡng để thử cấu hình khác. |
 | Luồng ngoại lệ | E1. Không có kịch bản nào được ghi đủ (dừng sớm): thông báo không có dữ liệu, không sinh báo cáo. |
 
@@ -311,9 +340,19 @@ Mỗi yêu cầu được ghi kèm hiện trạng đáp ứng trong phiên bản
 
 *Bảng F.8. Đặc tả UC-10: Tổng hợp báo cáo kiểm thử*
 
+| Ca sử dụng (web) | Luồng chính | Ngoại lệ và kết quả |
+|---|---|---|
+| UC-11. Đăng ký tài khoản | Nhập tên, email, mật khẩu hai lần; máy chủ kiểm tra, băm mật khẩu, tạo tài khoản `driver` và cấp JWT | Trùng email hoặc tên: mã 409. Dữ liệu không hợp lệ: mã 422 |
+| UC-12. Đăng nhập | Nhập email, mật khẩu; máy chủ cấp JWT; trình duyệt lưu token và chuyển đến trang giám sát | Sai thông tin: mã 401 với thông báo chung. Token hết hạn: tự đăng xuất |
+| UC-14. Đăng ký khuôn mặt và hiệu chỉnh trên web | Quản trị viên chọn người dùng (tùy chọn); chụp 10 giây theo 5 hướng; máy chủ lưu véc-tơ; chụp 8 giây; máy chủ lưu mức nền. Có thể chỉ hiệu chỉnh | Dưới 8 mẫu hoặc dưới 10 ảnh có mặt khi hiệu chỉnh: mã 422, không lưu. Khuôn mặt giống người khác: vẫn lưu, kèm cảnh báo |
+| UC-15. Xem thống kê và biểu đồ | Chọn khoảng thời gian; quản trị viên chọn người dùng; trang hiển thị bốn chỉ số và bốn biểu đồ | Chưa có dữ liệu: hiển thị "—" hoặc "Chưa có cảnh báo nào" |
+| UC-16. Xem lịch sử phiên | Duyệt danh sách phiên theo trang; chọn một phiên để xem tóm tắt, biểu đồ theo phút và danh sách cảnh báo; lọc theo loại | Truy cập phiên của người khác: mã 404 |
+
+*Bảng F.9. Đặc tả tóm tắt các ca sử dụng của phiên bản web*
+
 ## Phụ lục G - Biểu đồ hoạt động bổ sung
 
-Hai biểu đồ dưới đây được chia thành hai cột để vừa khổ trang; các vòng tròn ghi chữ là điểm nối theo ký hiệu lưu đồ, cùng chữ nghĩa là cùng một điểm.
+Các biểu đồ dưới đây được chia thành hai cột để vừa khổ trang; các vòng tròn ghi chữ là điểm nối theo ký hiệu lưu đồ, cùng chữ nghĩa là cùng một điểm.
 
 ```mermaid
 flowchart LR
@@ -375,6 +414,38 @@ flowchart LR
 ```
 
 *Hình G.2. Biểu đồ hoạt động kiểm thử tự động theo kịch bản*
+
+```mermaid
+flowchart LR
+    subgraph P1["Trình duyệt: mở phiên và gửi ảnh"]
+        direction TB
+        A([Bấm Bắt đầu giám sát]) --> B[Mở khóa âm thanh, xin quyền camera]
+        B --> C{Mở được camera?}
+        C -- Không --> X([Hiển thị hướng dẫn])
+        C -- Có --> D[Mở WebSocket kèm token]
+        D --> E{Máy chủ chấp nhận?}
+        E -- "1008" --> X2([Đăng xuất, về trang đăng nhập])
+        E -- "1013 hoặc mất mạng" --> F[Chờ 1 đến 10 s,<br/>thử lại tối đa 8 lần] --> D
+        E -- Có --> G[Chụp và gửi khung hình khi đã có kết quả<br/>của khung hình trước hoặc quá 1 s]
+        KB1((B)) --> G
+        G --> KA1((A))
+    end
+    subgraph P2["Máy chủ phân tích, trình duyệt cảnh báo"]
+        direction TB
+        KA2((A)) --> H[Giữ khung hình mới nhất, giải mã]
+        H --> I{Đang hiệu chỉnh?}
+        I -- Có --> J[Gom đặc trưng; đủ 8 s và từ 10 khung hình<br/>thì lưu mức nền, chuyển sang giám sát]
+        I -- Không --> K[Chuẩn hóa, Detector, đối chiếu khuôn mặt;<br/>đưa sự kiện mới vào hàng đợi ghi CSDL]
+        J --> L[Trả JSON; trình duyệt vẽ lớp phủ,<br/>phát bíp và giọng nói nếu mức lớn hơn 0]
+        K --> L
+        L --> M{Bấm dừng hoặc<br/>ngắt kết nối?}
+        M -- Không --> KB2((B))
+        M -- Có --> Z([Lưu thống kê, đóng phiên])
+    end
+    P1 ~~~ P2
+```
+
+*Hình G.3. Biểu đồ hoạt động giám sát trên trình duyệt*
 
 ## Phụ lục H - Biểu đồ tuần tự bổ sung
 
@@ -477,7 +548,39 @@ sequenceDiagram
 
 *Hình H.3. Biểu đồ tuần tự kiểm thử tự động theo kịch bản*
 
-## Phụ lục I - Chi tiết các bảng dữ liệu vật lý
+```mermaid
+sequenceDiagram
+    actor ND as Người dùng
+    participant FE as Trình duyệt (React)
+    participant API as api/auth.py, api/stats.py
+    participant SEC as security.py
+    participant DB as PostgreSQL
+
+    ND->>FE: Nhập email, mật khẩu
+    FE->>API: POST /api/auth/login
+    API->>DB: SELECT users theo email
+    API->>SEC: verify_password()
+    alt Sai email hoặc mật khẩu
+        API-->>FE: 401, thông báo chung
+    else Đúng
+        API->>SEC: create_access_token(user)
+        API-->>FE: access_token, user
+        FE->>FE: Lưu token, chuyển trang
+        ND->>FE: Mở trang thống kê
+        FE->>API: GET /api/stats/summary (Bearer token)
+        API->>SEC: get_current_user, scope_user_id
+        alt driver yêu cầu user_id của người khác
+            API-->>FE: 403
+        else Được phép
+            API->>DB: Truy vấn sessions, events theo phạm vi
+            API-->>FE: Chỉ số và dữ liệu biểu đồ
+        end
+    end
+```
+
+*Hình H.4. Biểu đồ tuần tự đăng nhập và truy vấn thống kê có phân quyền*
+
+## Phụ lục I - Chi tiết các bảng dữ liệu vật lý và giao diện lập trình
 
 | STT | Thuộc tính | Kiểu dữ liệu | Ràng buộc | Mô tả |
 |---|---|---|---|---|
@@ -488,7 +591,7 @@ sequenceDiagram
 | 5 | level | INTEGER | | Mức cảnh báo: 1 nhắc nhở, 2 báo động |
 | 6 | score | REAL | | Độ tin cậy hiển thị tại thời điểm cảnh báo |
 
-*Bảng I.1. Cấu trúc bảng events*
+*Bảng I.1. Cấu trúc bảng events của phiên bản desktop*
 
 | Tệp | Khóa trong từ điển | Nội dung |
 |---|---|---|
@@ -514,7 +617,7 @@ sequenceDiagram
 
 | STT | Cột | Mô tả |
 |---|---|---|
-| 1–18 | ear_mean, ear_min, ear_std, closed_frac, mar_mean, mar_max, yawn_frac, pitch_mean, pitch_min, roll_abs, yaw_abs_mean, yaw_abs_max, away_frac, blink_mean, blink_max, blink_closed_frac, jaw_max, jaw_frac | Mười tám đặc trưng cửa sổ (Bảng 1.2) |
+| 1–18 | ear_mean, ear_min, ear_std, closed_frac, mar_mean, mar_max, yawn_frac, pitch_mean, pitch_min, roll_abs, yaw_abs_mean, yaw_abs_max, away_frac, blink_mean, blink_max, blink_closed_frac, jaw_max, jaw_frac | Mười tám đặc trưng cửa sổ (Bảng 1.3) |
 | 19 | label | Nhãn chiếm từ 80% trong cửa sổ |
 | 20 | session_id | Phiên chứa cửa sổ, dùng để tách tập kiểm tra theo phiên |
 
@@ -537,9 +640,46 @@ sequenceDiagram
 
 *Bảng I.5. Cấu trúc tệp frames.csv (xuất bởi evaluate.py)*
 
+| Bảng | Cột: kiểu dữ liệu, ràng buộc |
+|---|---|
+| `users` | `id` INTEGER, PK; `name` VARCHAR(100), UNIQUE, NOT NULL; `email` VARCHAR(255), UNIQUE, NOT NULL; `password_hash` VARCHAR(255), NOT NULL; `role` VARCHAR(20), NOT NULL, mặc định `driver`, CHECK (`driver`, `admin`); `base_ear`, `base_pitch` FLOAT; `base_blink` FLOAT, mặc định 0; `base_ver` INTEGER, NOT NULL, mặc định 0; `created_at` TIMESTAMPTZ, NOT NULL |
+| `sessions` | `id` INTEGER, PK; `user_id` INTEGER, NOT NULL, FK → `users.id`, chỉ mục; `kind` VARCHAR(100), NOT NULL; `started_at` TIMESTAMPTZ, NOT NULL, chỉ mục; `ended_at` TIMESTAMPTZ; `stats` JSONB |
+| `events` | `id` INTEGER, PK; `session_id` INTEGER, NOT NULL, FK → `sessions.id`, chỉ mục; `timestamp` TIMESTAMPTZ, NOT NULL, chỉ mục; `type` VARCHAR(20), NOT NULL; `level` INTEGER, NOT NULL; `score` FLOAT |
+| `faces` | `id` INTEGER, PK; `user_id` INTEGER, NOT NULL, FK → `users.id`, chỉ mục; `embedding` BYTEA, NOT NULL; `created_at` TIMESTAMPTZ, NOT NULL |
+| `samples` | `id` INTEGER, PK; `session_id` INTEGER, NOT NULL, FK → `sessions.id`, chỉ mục; `timestamp` TIMESTAMPTZ, NOT NULL; `ear_n`, `mar`, `dpitch`, `roll`, `blink`, `jaw` FLOAT; `yaw` FLOAT, mặc định 0; `label` INTEGER, NOT NULL |
+
+*Bảng I.6. Cấu trúc các bảng PostgreSQL của phiên bản web*
+
+| Phương thức | Đường dẫn | Chức năng |
+|---|---|---|
+| POST | `/api/auth/register` | Đăng ký tài khoản, trả JWT |
+| POST | `/api/auth/login`, `/api/auth/token` | Đăng nhập bằng JSON, hoặc bằng biểu mẫu OAuth2 dùng cho Swagger |
+| GET | `/api/auth/me` | Thông tin tài khoản hiện tại |
+| GET | `/api/users` | Danh sách người dùng theo quyền |
+| POST | `/api/users/{name}/enroll`, `/api/users/{name}/calibrate` | Đăng ký khuôn mặt; hiệu chỉnh từ loạt ảnh |
+| POST | `/api/sessions/start`, `/api/sessions/{session_id}/end` | Mở, đóng phiên bằng REST |
+| GET | `/api/sessions`, `/api/sessions/{session_id}` | Danh sách phiên có phân trang; chi tiết phiên |
+| GET | `/api/events` | Sự kiện, lọc theo phiên, người dùng, loại, mức, thời gian |
+| GET | `/api/stats/summary`, `/api/stats/timeline` | Chỉ số tổng hợp; dữ liệu biểu đồ theo phút, giờ, ngày |
+| GET | `/api/system`, `/health` | Thông tin mô hình và ngưỡng; trạng thái máy chủ (công khai) |
+| WS | `/ws/monitor?token=<JWT>[&session_id=<id>]` | Giám sát thời gian thực |
+
+*Bảng I.7. Danh sách REST API và WebSocket*
+
+| Hướng | Tin nhắn | Nội dung |
+|---|---|---|
+| Trình duyệt → máy chủ | Nhị phân | Một ảnh JPEG |
+| Trình duyệt → máy chủ | `calibrate`, `stop`, `ping` | Hiệu chỉnh lại, dừng phiên, kiểm tra kết nối |
+| Máy chủ → trình duyệt | `hello` | Mã phiên, tài khoản, giai đoạn, mô hình đang dùng |
+| Máy chủ → trình duyệt | `calibration` | Tiến độ, số khung hình hợp lệ, mức nền khi hoàn tất |
+| Máy chủ → trình duyệt | `result` | Trạng thái, mức và loại cảnh báo, độ tin cậy, chỉ số, tọa độ, danh tính, FPS, sự kiện mới |
+| Máy chủ → trình duyệt | `warning`, `error`, `ended`, `pong` | Cảnh báo, lỗi kèm mã, tóm tắt phiên, phản hồi kiểm tra |
+
+*Bảng I.8. Các loại tin nhắn WebSocket*
+
 ## Phụ lục K - Chi tiết các kịch bản kiểm thử chức năng
 
-Bộ kiểm thử gồm 22 kịch bản thực hiện trên dữ liệu thời gian thực từ webcam, trên máy tại Bảng 3.1, với hồ sơ người dùng `le_anh_tu`. Nhóm A (TC-01 đến TC-11) được chấm điểm tự động bởi `evaluate.py`; tiêu chí Đạt là độ chính xác theo khung hình từ 80% trở lên và cảnh báo đúng yêu cầu. Nhóm B (TC-12 đến TC-22) được thực hiện bằng một script trợ lý tự chạy lệnh và tự kiểm tra CSDL trước và sau mỗi kịch bản, ngày 10/12/2026.
+Bộ kiểm thử gồm 38 kịch bản, thực hiện trên máy tại Bảng 3.1. Nhóm A và B (22 kịch bản) dùng dữ liệu thời gian thực từ webcam với hồ sơ `le_anh_tu`. Nhóm A (TC-01 đến TC-11) được chấm điểm tự động bởi `evaluate.py`; tiêu chí Đạt là độ chính xác theo khung hình từ 80% trở lên và cảnh báo đúng yêu cầu. Nhóm B (TC-12 đến TC-22) được thực hiện bằng một script trợ lý tự chạy lệnh và tự kiểm tra CSDL trước và sau mỗi kịch bản, ngày 10/12/2026. Nhóm C (TC-23 đến TC-38) kiểm tra phiên bản web, thực hiện ngày 12/12/2026 với điều kiện nêu tại mục 3.3.1.
 
 | Mã | Kịch bản | Thời lượng / thời gian chuyển | Trạng thái kỳ vọng | Yêu cầu cảnh báo | Độ chính xác khung hình (DK1) | Báo nhầm buồn ngủ (DK1) | Kết quả DK1 | Số điều kiện Đạt (DK1–DK5) |
 |---|---|---|---|---|---|---|---|---|
@@ -589,3 +729,24 @@ Bộ kiểm thử gồm 22 kịch bản thực hiện trên dữ liệu thời g
 | **Tổng hợp DK1–DK5** | | **35/55** | **90,3%** | **28** | | | |
 
 *Bảng K.3. Tổng hợp kết quả nhóm A theo điều kiện kiểm thử*
+
+| Mã | Chức năng | Các bước và kết quả kỳ vọng | Kết quả thực tế | Trạng thái |
+|---|---|---|---|---|
+| TC-23 | Đăng ký tài khoản (FR-33) | Đăng ký hợp lệ; trùng email; mật khẩu 3 ký tự. Kỳ vọng: tạo tài khoản `driver`; hai trường hợp sau bị từ chối | Mã 201, vai trò `driver`; mã 409; mã 422 | Đạt |
+| TC-24 | Đăng nhập (FR-34) | Đúng mật khẩu; sai mật khẩu; email không tồn tại. Kỳ vọng: hai trường hợp sai có cùng thông báo | Mã 200; hai lần mã 401 với thông báo giống nhau | Đạt |
+| TC-25 | Bảo vệ REST API (FR-35) | Gọi 7 điểm cuối không có token, rồi với token sai | 14 trên 14 yêu cầu trả mã 401 | Đạt |
+| TC-26 | Bảo vệ WebSocket (FR-35) | Kết nối không có token, rồi với token sai | Cả hai bị đóng với mã 1008 | Đạt |
+| TC-27 | Phạm vi của `driver` (FR-36) | Truy cập thống kê, phiên, sự kiện, hiệu chỉnh của tài khoản khác; mở chi tiết một phiên của tài khoản khác | Bốn yêu cầu đầu trả mã 403, yêu cầu cuối trả mã 404 | Đạt |
+| TC-28 | Phạm vi của `admin` (FR-36) | Xem danh sách người dùng và phiên | Thấy cả 4 tài khoản và phiên của nhiều người; `driver` chỉ thấy 1 tài khoản | Đạt |
+| TC-29 | Đăng ký khuôn mặt, hiệu chỉnh (FR-39) | Gửi 10 ảnh đen; gửi 30 ảnh có khuôn mặt | Ảnh đen: mã 422; ảnh có mặt: lưu 30 véc-tơ, mức nền với `base_ver = 3` | Đạt |
+| TC-30 | Cảnh báo khuôn mặt trùng (FR-03) | Đăng ký khuôn mặt của tài khoản thứ nhất cho tài khoản thứ hai; sau đó đăng ký người khác | Lần đầu cảnh báo trùng, điểm 0,97; lần sau không cảnh báo | Đạt |
+| TC-31 | Giám sát qua WebSocket (FR-37, FR-39) | Tài khoản đã hiệu chỉnh giám sát 40 giây; tài khoản mới giám sát 14 giây | Nhận đủ 514 kết quả cho 514 khung hình; tài khoản mới được hiệu chỉnh trước rồi chuyển sang giám sát | Đạt |
+| TC-32 | Ghi sự kiện, thống kê (FR-24, FR-42) | Gửi video có ngáp và khung hình đen; so CSDL với cảnh báo đã nhận | 3 `yawn`, 1 `no_face`, khớp hoàn toàn; tổng sự kiện của hai API thống kê bằng nhau | Đạt |
+| TC-33 | Đối chiếu khuôn mặt (FR-40) | Đăng nhập tài khoản thứ nhất, gửi hình của người thứ hai | Trả tên người thứ hai (điểm 0,98), đánh dấu không khớp, không đổi phiên. Với đúng người: khớp 514 trên 514 kết quả | Đạt |
+| TC-34 | Đóng phiên khi mất kết nối (FR-41) | Ngắt WebSocket không gửi lệnh dừng | Phiên có thời điểm kết thúc | Đạt |
+| TC-35 | Giới hạn số luồng (RES-5) | Mở 4 luồng rồi mở luồng thứ 5 | Luồng thứ 5 bị đóng với mã 1013; 4 luồng đầu hoạt động bình thường | Đạt |
+| TC-36 | Mất và phục hồi CSDL (REL-7) | Tắt PostgreSQL khi đang giám sát, sau đó bật lại | Nhận tiếp 272 kết quả và 1 thông báo lỗi ghi; REST trả mã 503; sau khi bật lại, máy chủ tự kết nối | Đạt |
+| TC-37 | Giao diện trên trình duyệt (FR-37, FR-38) | Giám sát bằng webcam trên trình duyệt; kiểm tra lớp phủ, dải cảnh báo, tiếng bíp, giọng nói, tắt tiếng | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM: kết quả trên Chrome, Edge]` | Chưa thực hiện |
+| TC-38 | Hiển thị trên điện thoại (USE-5) | Mở ứng dụng web qua HTTPS trên điện thoại, đăng nhập, giám sát | `[CẦN BỔ SUNG SỐ LIỆU THỰC NGHIỆM: cần cấu hình HTTPS trước]` | Chưa thực hiện |
+
+*Bảng K.4. Kịch bản kiểm thử nhóm C (phiên bản web)*

@@ -17,17 +17,17 @@ Buồn ngủ là trạng thái chuyển tiếp giữa tỉnh táo và giấc ng�
 
 Phân tích trạng thái khuôn mặt bằng trí tuệ nhân tạo là quá trình sử dụng thị giác máy tính để định vị khuôn mặt, trích xuất các đặc trưng hình học và biểu cảm, sau đó suy luận trạng thái của con người. Lĩnh vực này có quan hệ gần với tính toán cảm xúc (affective computing), trong đó cử động khuôn mặt thường được mô tả theo hệ thống mã hóa cử động khuôn mặt FACS của Ekman và Friesen [8]. Tùy mục tiêu, đầu ra có thể là cảm xúc cơ bản (vui, buồn, giận...) hoặc trạng thái sinh lý và nhận thức (tỉnh táo, buồn ngủ, mất tập trung). Đề tài thuộc nhóm thứ hai.
 
-Trong phạm vi đề tài, **hệ thống giám sát buồn ngủ và nhận diện người dùng thời gian thực qua camera** được định nghĩa là phần mềm chạy trên máy tính cá nhân, liên tục thu khung hình từ webcam, nhận diện người dùng đang ngồi trước camera, theo dõi các biểu hiện nêu trên và phát cảnh báo khi phát hiện dấu hiệu buồn ngủ, ngáp hoặc mất tập trung.
+Trong phạm vi đề tài, **hệ thống giám sát buồn ngủ và nhận diện người dùng thời gian thực qua camera** được định nghĩa là phần mềm chạy trên máy tính cá nhân hoặc trên trình duyệt web, liên tục thu khung hình từ webcam, nhận diện người dùng đang ngồi trước camera, theo dõi các biểu hiện nêu trên và phát cảnh báo khi phát hiện dấu hiệu buồn ngủ, ngáp hoặc mất tập trung.
 
 #### c) Đặc điểm của hệ thống
 
-Dựa trên kiến trúc và mã nguồn thực tế, hệ thống có năm đặc điểm chính:
+Hệ thống có hai phiên bản dùng chung phần lõi phân tích: **phiên bản desktop** chạy cục bộ và **phiên bản web** có máy chủ, phục vụ nhiều tài khoản. Dựa trên kiến trúc và mã nguồn thực tế, hệ thống có năm đặc điểm chính:
 
-- **Không tiếp xúc, chi phí thấp:** chỉ dùng webcam thông thường và CPU của máy tính, không cần cảm biến đeo, camera hồng ngoại hay GPU.
+- **Không tiếp xúc, chi phí thấp:** chỉ dùng webcam thông thường và CPU, không cần cảm biến đeo, camera hồng ngoại hay GPU.
 - **Kết hợp nhiều nguồn tín hiệu:** đặc trưng hình học tự tính từ điểm mốc (EAR, MAR, pitch, roll), hệ số biểu cảm và góc quay đầu do mô hình học sẵn MediaPipe cung cấp, cùng mô hình phân loại do nhóm tự huấn luyện.
 - **Cá nhân hóa theo người dùng:** mỗi người dùng có hồ sơ mức nền riêng được đo trong 8 giây hiệu chỉnh; hệ thống tự nhận ra người dùng bằng khuôn mặt để áp dụng đúng hồ sơ.
 - **Xét yếu tố thời gian:** quyết định không dựa trên một khung hình đơn lẻ mà trên cửa sổ 45 khung hình, kèm bộ đếm thời gian nhắm mắt, cơ chế làm mượt và vùng trễ nhằm hạn chế báo nhầm.
-- **Lưu trữ và đo lường được:** toàn bộ phiên làm việc, mẫu dữ liệu, sự kiện cảnh báo và mẫu khuôn mặt được lưu trong cơ sở dữ liệu SQLite cục bộ; công cụ kiểm thử theo kịch bản cho phép đo độ chính xác một cách lặp lại.
+- **Lưu trữ và đo lường được:** toàn bộ phiên làm việc, mẫu dữ liệu, sự kiện cảnh báo và mẫu khuôn mặt được lưu trong cơ sở dữ liệu quan hệ (SQLite ở phiên bản desktop, PostgreSQL ở phiên bản web); công cụ kiểm thử theo kịch bản cho phép đo độ chính xác một cách lặp lại.
 
 ### 1.1.2. Thực trạng và nhu cầu ứng dụng công nghệ hiện nay
 
@@ -57,11 +57,11 @@ Từ thực trạng trên, có thể xác định nhu cầu về một giải ph
 
 ### 1.2.1. Tổng quan các công nghệ sử dụng
 
-Hệ thống được xây dựng hoàn toàn bằng ngôn ngữ Python và các thư viện mã nguồn mở. Phiên bản thư viện trong Bảng 1.1 được ghi nhận từ môi trường ảo `.venv` của dự án.
+Hệ thống được xây dựng bằng Python và JavaScript cùng các thư viện mã nguồn mở. Bảng 1.1 trình bày công nghệ của phần lõi phân tích và phiên bản desktop, Bảng 1.2 trình bày công nghệ bổ sung của phiên bản web. Số phiên bản được ghi nhận từ các môi trường đã cài đặt của dự án.
 
 | Công nghệ | Phiên bản | Vai trò trong hệ thống |
 |---|---|---|
-| Python | 3.15.2 | Ngôn ngữ lập trình toàn bộ hệ thống |
+| Python | 3.15.2 | Ngôn ngữ lập trình của phần lõi, phiên bản desktop và máy chủ web |
 | OpenCV (`opencv-python`) | 5.0.0 | Đọc khung hình từ webcam và video, vẽ giao diện giám sát, chạy mô hình nhận diện khuôn mặt SFace (`cv2.FaceRecognizerSF`) |
 | MediaPipe (Tasks API, Face Landmarker) | 1.2.2 | Phát hiện khuôn mặt, trích xuất 478 điểm mốc 3D, hệ số biểu cảm blendshape và ma trận biến đổi khuôn mặt |
 | NumPy | 2.5.4 | Tính toán véc-tơ đặc trưng |
@@ -73,7 +73,23 @@ Hệ thống được xây dựng hoàn toàn bằng ngôn ngữ Python và các
 | pyttsx3 | 2.99 | Đọc câu cảnh báo bằng giọng nói tiếng Việt |
 | Pillow | 13.0.0 | Vẽ chữ tiếng Việt có dấu (Unicode) lên khung hình |
 
-*Bảng 1.1. Các công nghệ và thư viện sử dụng trong hệ thống*
+*Bảng 1.1. Các công nghệ và thư viện của phần lõi và phiên bản desktop*
+
+| Công nghệ | Phiên bản | Vai trò trong phiên bản web |
+|---|---|---|
+| FastAPI, Uvicorn | 0.166.0, 0.56.0 | Khung phát triển REST API và WebSocket, máy chủ ứng dụng [17] |
+| PostgreSQL (Docker `postgres:16-alpine`) | 16 | Cơ sở dữ liệu của phiên bản web [22] |
+| SQLAlchemy, psycopg, Alembic | 2.1.10, 3.3.10, 1.20.1 | Ánh xạ đối tượng – quan hệ, kết nối PostgreSQL, quản lý phiên bản lược đồ |
+| PyJWT, bcrypt | 2.15.1, 5.1.0 | Ký và kiểm tra mã thông báo, băm mật khẩu |
+| OpenCV (`opencv-python-headless`) | 5.1.0 | Giải mã ảnh và chạy SFace trên máy chủ, không có phần giao diện |
+| React, React Router | 18.3.1, 6.30.6 | Xây dựng giao diện và điều hướng trang [18] |
+| Vite, Tailwind CSS | 5.4.21, 3.4.19 | Đóng gói mã nguồn giao diện, định dạng hiển thị |
+| Recharts, axios, lucide-react | 2.15.4, 1.22.0, 0.468.0 | Biểu đồ thống kê, gọi REST API, biểu tượng |
+| API chuẩn của trình duyệt | — | `getUserMedia` mở camera, Canvas vẽ lớp phủ, Web Audio phát tiếng bíp, SpeechSynthesis đọc cảnh báo |
+
+*Bảng 1.2. Các công nghệ bổ sung của phiên bản web*
+
+Máy chủ web dùng cùng phiên bản MediaPipe 1.2.2, scikit-learn 1.9.1 và joblib 1.6.0 với phiên bản desktop nên nạp được trực tiếp các tệp mô hình đã huấn luyện.
 
 *Ghi chú:* tệp `requirements.txt` ghi ràng buộc `numpy<2`, trong khi môi trường `.venv` thực tế đang dùng NumPy 2.5.4. Nhóm ghi nhận điểm không nhất quán này để điều chỉnh tệp cấu hình ở bước hoàn thiện.
 
@@ -133,7 +149,7 @@ Góc nghiêng $roll$ (độ) là góc của đường nối hai khóe mắt ngo�
 
 PERCLOS là tỷ lệ thời gian mí mắt khép phần lớn trong một khoảng quan sát. Nghiên cứu của Dinges và cộng sự cho Cục Quản lý An toàn Giao thông Đường cao tốc Hoa Kỳ (NHTSA) kết luận PERCLOS là thước đo đáng tin cậy và có giá trị nhất trong các chỉ số mắt được khảo sát để đánh giá mức tỉnh táo [4]. Ưu điểm của PERCLOS là tập trung vào các lần khép mi chậm, kéo dài thay vì các lần chớp mắt nhanh bình thường.
 
-Hệ thống hiện thực hóa tư tưởng của PERCLOS trên **cửa sổ trượt 45 khung hình** (khoảng 1,5 đến 2 giây ở 25–30 khung hình/giây). Với mỗi khung hình, véc-tơ đặc trưng sau chuẩn hóa gồm bảy thành phần $[ear_n, mar, dpitch, roll, yaw, blink, jaw]$. Từ một cửa sổ, hệ thống tính 18 đặc trưng thống kê như trong Bảng 1.2.
+Hệ thống hiện thực hóa tư tưởng của PERCLOS trên **cửa sổ trượt 45 khung hình** (khoảng 1,5 đến 2 giây ở 25–30 khung hình/giây). Với mỗi khung hình, véc-tơ đặc trưng sau chuẩn hóa gồm bảy thành phần $[ear_n, mar, dpitch, roll, yaw, blink, jaw]$. Từ một cửa sổ, hệ thống tính 18 đặc trưng thống kê như trong Bảng 1.3.
 
 | Nhóm | Đặc trưng | Ý nghĩa |
 |---|---|---|
@@ -145,7 +161,7 @@ Hệ thống hiện thực hóa tư tưởng của PERCLOS trên **cửa sổ tr
 | Nhắm mắt (MediaPipe) | `blink_mean`, `blink_max`, `blink_closed_frac` | Mức nhắm mắt; **tỷ lệ khung hình có $blink > 0{,}5$, tương đương PERCLOS** |
 | Há hàm (MediaPipe) | `jaw_max`, `jaw_frac` | Mức há hàm lớn nhất; tỷ lệ khung hình có $jaw > 0{,}38$ |
 
-*Bảng 1.2. Mười tám đặc trưng cửa sổ thời gian*
+*Bảng 1.3. Mười tám đặc trưng cửa sổ thời gian*
 
 ### 1.2.5. Hiệu chỉnh cá nhân hóa và chuẩn hóa đặc trưng
 
@@ -174,7 +190,7 @@ $$\hat{P}(y = k \mid x) = \frac{1}{T} \sum_{t=1}^{T} P_t(y = k \mid x)$$
 Hệ thống sử dụng cài đặt `ExtraTreesClassifier` của scikit-learn [6] cho hai mô hình:
 
 - **Mô hình khung hình** (`model_frame.joblib`): 300 cây, đầu vào là véc-tơ 7 đặc trưng của một khung hình.
-- **Mô hình cửa sổ** (`model_window.joblib`): 400 cây, đầu vào là 18 đặc trưng cửa sổ (Bảng 1.2).
+- **Mô hình cửa sổ** (`model_window.joblib`): 400 cây, đầu vào là 18 đặc trưng cửa sổ (Bảng 1.3).
 
 Cả hai mô hình dùng `min_samples_leaf = 2` và trọng số mẫu cân bằng lớp $w_c = \frac{N}{K \cdot N_c}$, với $N$ là tổng số mẫu, $K$ là số lớp, $N_c$ là số mẫu của lớp $c$. Riêng mô hình cửa sổ, các mẫu "tỉnh táo nhưng đang quay mặt" (`away_frac > 0,2`) được nhân đôi trọng số để mô hình học được rằng quay mặt không phải là buồn ngủ. Nhóm chọn Extra Trees vì phù hợp với dữ liệu dạng bảng có số đặc trưng nhỏ, dự đoán nhanh trên CPU, cho biết mức độ quan trọng của từng đặc trưng, và theo ghi nhận trong quá trình phát triển thì tương thích tốt với phiên bản scikit-learn và NumPy mới mà nhóm sử dụng.
 
@@ -207,6 +223,16 @@ Chi tiết cách các kỹ thuật này được kết hợp trong bộ quyết 
 - **YawDD (Yawning Detection Dataset)** [9]: bộ video ghi hình người lái với nhiều đặc điểm khuôn mặt khác nhau (có hoặc không đeo kính), ở hai vị trí camera là dưới gương chiếu hậu (thư mục `Mirror`, gồm các video bình thường, nói chuyện, ngáp) và trên bảng điều khiển phía trước mặt (thư mục `Dash`). Hệ thống dùng YawDD để học phân biệt ngáp với trạng thái bình thường và nói chuyện. Do trong một video "ngáp" người được ghi hình chỉ ngáp vài giây, công cụ nạp dữ liệu tự cắt các đoạn há miệng liên tục dựa trên ngưỡng $jaw \geq 0{,}38$ hoặc $MAR \geq 0{,}45$ để gán nhãn ngáp.
 - **NTHU-DDD (NTHU Driver Drowsiness Detection Dataset)** [10]: bộ dữ liệu được cung cấp cho cuộc thi phát hiện buồn ngủ tại hội thảo ACCV 2016, gồm các kịch bản có kính, không kính, ban đêm và kính râm. Hệ thống có công cụ nạp bộ dữ liệu này ở cả dạng ảnh chia theo thư mục lớp và dạng video kèm tệp nhãn. Tuy nhiên, tại thời điểm viết báo cáo, cơ sở dữ liệu của nhóm chưa chứa mẫu nào từ NTHU-DDD.
 
+### 1.2.10. Kỹ thuật truyền thông thời gian thực và xác thực trên web
+
+**WebSocket.** Phiên bản web phải gửi khung hình lên máy chủ và nhận kết quả nhiều lần mỗi giây. Với HTTP thông thường, mỗi lần trao đổi là một yêu cầu riêng kèm đầy đủ phần tiêu đề. WebSocket [19] thiết lập một kết nối TCP duy nhất qua bước bắt tay HTTP, sau đó hai bên gửi tin nhắn độc lập theo cả hai chiều, ở dạng văn bản hoặc nhị phân. Hệ thống gửi ảnh JPEG dạng nhị phân và nhận kết quả dạng JSON. Các thao tác không yêu cầu thời gian thực (đăng nhập, thống kê, lịch sử) dùng REST API.
+
+**Xử lý khung hình mới nhất.** Nếu máy chủ xếp hàng mọi khung hình nhận được, độ trễ tăng dần khi tốc độ xử lý thấp hơn tốc độ gửi. Với bài toán cảnh báo, khung hình cũ không còn giá trị. Vì vậy máy chủ chỉ giữ khung hình mới nhất chưa xử lý và bỏ các khung hình cũ hơn; phía trình duyệt chỉ gửi khung hình kế tiếp khi đã nhận kết quả của khung hình trước, hoặc sau 1 giây không có phản hồi.
+
+**JSON Web Token.** JWT [20] là chuỗi gồm phần tiêu đề, phần nội dung và chữ ký. Sau khi đăng nhập, máy chủ cấp một token chứa mã người dùng, vai trò và thời điểm hết hạn, ký bằng thuật toán HS256 với khóa bí mật của máy chủ. Ở các yêu cầu sau, máy chủ kiểm tra chữ ký và thời hạn thay vì lưu trạng thái đăng nhập.
+
+**Băm mật khẩu bằng bcrypt.** Hàm bcrypt của Provos và Mazières [21] gắn muối ngẫu nhiên cho từng mật khẩu và có chi phí tính toán điều chỉnh được, nhằm làm chậm việc dò mật khẩu khi CSDL bị lộ. Do bcrypt chỉ xử lý 72 byte đầu, hệ thống từ chối mật khẩu dài hơn thay vì âm thầm cắt bớt.
+
 ## 1.3. Khảo sát các hệ thống tương tự
 
 Nhằm xác định yêu cầu thực tiễn và định vị giải pháp, nhóm khảo sát bốn hệ thống có liên quan. Thông tin được tổng hợp từ tài liệu công bố của nhà cung cấp và báo chí chuyên ngành; các số liệu hiệu quả do nhà cung cấp tự công bố không được nhóm sử dụng để so sánh.
@@ -216,7 +242,7 @@ Nhằm xác định yêu cầu thực tiễn và định vị giải pháp, nhó
 - **Samsara – Dual-Facing AI Dash Cam** [13]: camera hành trình hai chiều cho đội xe. Theo mô tả của nhà cung cấp, mô hình AI xét hơn 17 hành vi liên quan đến mệt mỏi như gật đầu, ngáp và nhắm mắt kéo dài; khi phát hiện buồn ngủ, thiết bị phát cảnh báo âm thanh trong cabin và gửi thông báo cho người quản lý. Hạn chế là cần thiết bị chuyên dụng, dữ liệu đi qua nền tảng đám mây của nhà cung cấp, và hướng tới khách hàng doanh nghiệp.
 - **Grab – quản lý mệt mỏi và xác thực khuôn mặt tài xế** [14]: nền tảng gọi xe công nghệ công bố hệ thống quản lý mệt mỏi dựa trên khoa học dữ liệu, nhắc tài xế nghỉ khi làm việc quá lâu, và yêu cầu tài xế xác thực danh tính bằng ảnh tự chụp có kiểm tra người thật. Đây là hệ thống gần nhất với nhóm đối tượng tài xế xe công nghệ. Tuy nhiên, theo các tài liệu công bố, việc đánh giá mệt mỏi dựa trên dữ liệu thời gian làm việc chứ không phân tích liên tục biểu hiện khuôn mặt, và nhận diện khuôn mặt được dùng cho xác thực danh tính chứ không cho giám sát trạng thái.
 
-Bảng 1.3 tổng hợp so sánh các chức năng chính. Ký hiệu "✓" là có, "✗" là không có, "—" là không có thông tin công bố.
+Bảng 1.4 tổng hợp so sánh các chức năng chính. Ký hiệu "✓" là có, "✗" là không có, "—" là không có thông tin công bố.
 
 | Tiêu chí | Smart Eye / Affectiva | Seeing Machines Guardian | Samsara AI Dash Cam | Grab | Đề tài |
 |---|---|---|---|---|---|
@@ -224,20 +250,21 @@ Bảng 1.3 tổng hợp so sánh các chức năng chính. Ký hiệu "✓" là 
 | Phát hiện ngáp | — | — | ✓ | ✗ | ✓ |
 | Phát hiện mất tập trung (quay đầu, rời vị trí) | ✓ | ✓ | ✓ | ✗ | ✓ |
 | Phân tích cảm xúc | ✓ | ✗ | — | ✗ | ✗ (hướng phát triển) |
-| Nhận diện danh tính bằng khuôn mặt | — | — | — | ✓ (xác thực khi đăng nhập) | ✓ (liên tục, tự đổi hồ sơ) |
+| Nhận diện danh tính bằng khuôn mặt | — | — | — | ✓ (xác thực khi đăng nhập) | ✓ (liên tục; desktop tự đổi hồ sơ, web đối chiếu với tài khoản) |
 | Hiệu chỉnh ngưỡng theo từng người dùng | — | — | — | ✗ | ✓ |
 | Chạy trên thiết bị phổ thông, không cần phần cứng chuyên dụng | ✗ | ✗ | ✗ | ✓ (điện thoại) | ✓ (máy tính và webcam) |
-| Xử lý và lưu trữ hoàn toàn cục bộ | — | ✗ | ✗ | ✗ | ✓ |
-| Người dùng tự thu dữ liệu và huấn luyện lại mô hình | ✗ | ✗ | ✗ | ✗ | ✓ |
+| Trang web thống kê, lịch sử và quản trị nhiều người dùng | — | ✓ | ✓ | — | ✓ (phiên bản web) |
+| Xử lý và lưu trữ hoàn toàn cục bộ | — | ✗ | ✗ | ✗ | ✓ (phiên bản desktop) |
+| Người dùng tự thu dữ liệu và huấn luyện lại mô hình | ✗ | ✗ | ✗ | ✗ | ✓ (phiên bản desktop) |
 | Có công cụ kiểm thử, đo độ chính xác theo kịch bản | — | — | — | — | ✓ |
 | Hướng tới người dùng cá nhân | ✗ | ✗ | ✗ | ✓ | ✓ |
 
-*Bảng 1.3. Bảng tổng hợp và so sánh các chức năng chính của từng hệ thống*
+*Bảng 1.4. Bảng tổng hợp và so sánh các chức năng chính của từng hệ thống*
 
 **Khoảng trống nghiên cứu và định hướng của đề tài.** Kết quả so sánh cho thấy các giải pháp giám sát bằng camera hiện nay có năng lực phân tích mạnh nhưng gắn với phần cứng chuyên dụng, dịch vụ đám mây và khách hàng doanh nghiệp. Trong khi đó, giải pháp của nền tảng gọi xe tiếp cận trực tiếp tài xế nhưng chưa phân tích biểu hiện khuôn mặt theo thời gian thực. Chưa có giải pháp nào trong nhóm khảo sát kết hợp đồng thời các yếu tố: chạy trên thiết bị phổ thông, xử lý cục bộ, nhận diện liên tục người dùng để cá nhân hóa ngưỡng, và cho phép tự huấn luyện lại mô hình.
 
-Từ khoảng trống đó, đề tài định hướng xây dựng một hệ thống gọn nhẹ chạy trên máy tính cá nhân với webcam. Hệ thống kết hợp mô hình học sẵn MediaPipe, đặc trưng hình học có hiệu chỉnh cá nhân và mô hình Extra Trees tự huấn luyện để phát hiện buồn ngủ, ngáp và mất tập trung; tích hợp nhận diện khuôn mặt SFace để tự động áp dụng hồ sơ từng người dùng. Hệ thống được thiết kế như nền tảng có thể mở rộng sang phân tích cảm xúc và sang nhóm tài xế xe công nghệ trong các giai đoạn tiếp theo.
+Từ khoảng trống đó, đề tài định hướng xây dựng một hệ thống gọn nhẹ dùng webcam, gồm phiên bản desktop xử lý cục bộ và phiên bản web bổ sung tài khoản, thống kê và quản trị. Hệ thống kết hợp mô hình học sẵn MediaPipe, đặc trưng hình học có hiệu chỉnh cá nhân và mô hình Extra Trees tự huấn luyện để phát hiện buồn ngủ, ngáp và mất tập trung; tích hợp nhận diện khuôn mặt SFace để tự động áp dụng hồ sơ từng người dùng. Hệ thống được thiết kế như nền tảng có thể mở rộng sang phân tích cảm xúc và sang nhóm tài xế xe công nghệ trong các giai đoạn tiếp theo.
 
 ## Tiểu kết chương 1
 
-Chương 1 đã trình bày tổng quan về bài toán phân tích trạng thái khuôn mặt để giám sát buồn ngủ, các biểu hiện quan sát được và nhu cầu thực tế về một giải pháp chi phí thấp, cá nhân hóa. Chương cũng đã thiết lập cơ sở lý thuyết cho các thành phần cốt lõi của hệ thống, gồm mô hình điểm mốc MediaPipe Face Landmarker, các đặc trưng EAR, MAR, tư thế đầu, chỉ số PERCLOS trên cửa sổ thời gian, cơ chế hiệu chỉnh cá nhân hóa, thuật toán Extra Trees, mô hình nhận diện khuôn mặt SFace và các kỹ thuật làm mượt, vùng trễ. Kết quả khảo sát bốn hệ thống tương tự chỉ ra khoảng trống mà đề tài hướng tới. Đây là tiền đề để Chương 2 tiến hành phân tích yêu cầu và thiết kế chi tiết hệ thống.
+Chương 1 đã trình bày tổng quan về bài toán phân tích trạng thái khuôn mặt để giám sát buồn ngủ, các biểu hiện quan sát được và nhu cầu thực tế về một giải pháp chi phí thấp, cá nhân hóa. Chương cũng đã thiết lập cơ sở lý thuyết cho các thành phần cốt lõi của hệ thống, gồm mô hình điểm mốc MediaPipe Face Landmarker, các đặc trưng EAR, MAR, tư thế đầu, chỉ số PERCLOS trên cửa sổ thời gian, cơ chế hiệu chỉnh cá nhân hóa, thuật toán Extra Trees, mô hình nhận diện khuôn mặt SFace, các kỹ thuật làm mượt, vùng trễ, cùng kỹ thuật truyền thông thời gian thực và xác thực trên web. Kết quả khảo sát bốn hệ thống tương tự chỉ ra khoảng trống mà đề tài hướng tới. Đây là tiền đề để Chương 2 tiến hành phân tích yêu cầu và thiết kế chi tiết hệ thống.

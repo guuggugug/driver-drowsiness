@@ -87,7 +87,7 @@ Trước hết, nhóm xin gửi lời cảm ơn chân thành và sâu sắc nh�
 
 Nhóm xin cảm ơn Ban Giám hiệu cùng quý thầy cô Khoa Công nghệ Thông tin và Truyền thông, Trường Đại học CMC, đã truyền đạt những kiến thức nền tảng về lập trình, phân tích thiết kế hệ thống, cơ sở dữ liệu, học máy và thị giác máy tính. Đây là hành trang quan trọng giúp nhóm hoàn thành đề tài.
 
-Để xây dựng được một hệ thống gồm nhiều thành phần như trích xuất đặc trưng khuôn mặt, nhận diện người dùng, huấn luyện mô hình, cảnh báo đa kênh và kiểm thử tự động, nhóm đã nhận được sự phối hợp và tinh thần trách nhiệm của từng thành viên. Nhóm cũng xin bày tỏ lòng biết ơn đến gia đình và bạn bè đã luôn động viên, đồng thời tham gia hỗ trợ ghi dữ liệu và thử nghiệm hệ thống.
+Để xây dựng được một hệ thống gồm nhiều thành phần như trích xuất đặc trưng khuôn mặt, nhận diện người dùng, huấn luyện mô hình, cảnh báo đa kênh, ứng dụng web và kiểm thử tự động, nhóm đã nhận được sự phối hợp và tinh thần trách nhiệm của từng thành viên. Nhóm cũng xin bày tỏ lòng biết ơn đến gia đình và bạn bè đã luôn động viên, đồng thời tham gia hỗ trợ ghi dữ liệu và thử nghiệm hệ thống.
 
 Mặc dù đã cố gắng bám sát mục tiêu đề ra, do hạn chế về thời gian và kinh nghiệm thực tiễn, đồ án không tránh khỏi những thiếu sót. Nhóm rất mong nhận được ý kiến đóng góp của quý thầy cô trong Hội đồng để sản phẩm được hoàn thiện hơn.
 
@@ -103,6 +103,7 @@ Nhóm xin chân thành cảm ơn!
 | API | Application Programming Interface | Giao diện lập trình ứng dụng |
 | CNN | Convolutional Neural Network | Mạng nơ-ron tích chập |
 | CPU | Central Processing Unit | Bộ xử lý trung tâm |
+| CORS | Cross-Origin Resource Sharing | Cơ chế chia sẻ tài nguyên khác nguồn gốc |
 | CSDL | Database | Cơ sở dữ liệu |
 | DMS | Driver Monitoring System | Hệ thống giám sát người điều khiển phương tiện |
 | EAR | Eye Aspect Ratio | Tỷ lệ khung mắt |
@@ -110,11 +111,17 @@ Nhóm xin chân thành cảm ơn!
 | FACS | Facial Action Coding System | Hệ thống mã hóa cử động khuôn mặt |
 | FPS | Frames Per Second | Số khung hình trên giây |
 | FR | Functional Requirement | Yêu cầu chức năng |
+| HTTPS | Hypertext Transfer Protocol Secure | Giao thức truyền siêu văn bản bảo mật |
+| JSON | JavaScript Object Notation | Định dạng trao đổi dữ liệu dạng văn bản |
+| JWT | JSON Web Token | Mã thông báo xác thực dạng JSON |
+| KPI | Key Performance Indicator | Chỉ số đo lường chính |
 | MAR | Mouth Aspect Ratio | Tỷ lệ mở miệng |
 | NFR | Non-Functional Requirement | Yêu cầu phi chức năng |
 | ONNX | Open Neural Network Exchange | Định dạng trao đổi mô hình mạng nơ-ron mở |
 | OOAD | Object-Oriented Analysis and Design | Phân tích và thiết kế hướng đối tượng |
+| ORM | Object-Relational Mapping | Ánh xạ đối tượng – quan hệ |
 | PERCLOS | Percentage of Eyelid Closure | Tỷ lệ thời gian mí mắt khép |
+| REST | Representational State Transfer | Kiểu kiến trúc giao diện lập trình trên nền HTTP |
 | SQL | Structured Query Language | Ngôn ngữ truy vấn có cấu trúc |
 | TC | Test Case | Kịch bản kiểm thử |
 | TTS | Text-to-Speech | Chuyển văn bản thành giọng nói |
@@ -136,7 +143,7 @@ Các biểu hiện của buồn ngủ và mất tập trung có thể quan sát 
 
 Tuy nhiên, các giải pháp giám sát thương mại hiện nay chủ yếu được tích hợp vào phần cứng chuyên dụng của nhà sản xuất phương tiện hoặc các thiết bị camera hành trình dành cho đội xe doanh nghiệp, đi kèm dịch vụ đám mây trả phí. Điều này khiến các giải pháp khó tiếp cận với người dùng cá nhân. Bên cạnh đó, các phương pháp đơn giản dựa trên một ngưỡng tỷ lệ khung mắt cố định thường báo nhầm khi người dùng có mắt nhỏ tự nhiên, khi quay đầu sang bên hoặc khi đang nói chuyện, cười.
 
-Xuất phát từ thực tế trên, nhóm lựa chọn đề tài **"Hệ thống giám sát buồn ngủ và nhận diện người dùng thời gian thực qua camera"**. Đề tài hướng đến một giải pháp chi phí thấp, chạy cục bộ trên máy tính cá nhân với webcam thông thường, có khả năng nhận diện từng người dùng, cá nhân hóa ngưỡng theo đặc điểm khuôn mặt của mỗi người và giảm thiểu báo nhầm trong các tình huống sinh hoạt tự nhiên. Đồng thời, đề tài xem xét khả năng áp dụng mô hình phân tích trạng thái khuôn mặt này cho nhóm tài xế xe công nghệ như một hướng ứng dụng thực tiễn.
+Xuất phát từ thực tế trên, nhóm lựa chọn đề tài **"Hệ thống giám sát buồn ngủ và nhận diện người dùng thời gian thực qua camera"**. Đề tài hướng đến một giải pháp chi phí thấp, dùng webcam thông thường, gồm một phiên bản chạy cục bộ trên máy tính cá nhân và một phiên bản web cho nhiều người dùng, có khả năng nhận diện từng người dùng, cá nhân hóa ngưỡng theo đặc điểm khuôn mặt của mỗi người và giảm thiểu báo nhầm trong các tình huống sinh hoạt tự nhiên. Đồng thời, đề tài xem xét khả năng áp dụng mô hình phân tích trạng thái khuôn mặt này cho nhóm tài xế xe công nghệ như một hướng ứng dụng thực tiễn.
 
 ## 2. Mục đích nghiên cứu
 
@@ -149,6 +156,7 @@ Mục đích cốt lõi của đề tài là nghiên cứu, thiết kế và xâ
 - Xây dựng bộ quyết định trạng thái kết hợp mô hình học máy tự huấn luyện (Extra Trees) với luật dựa trên mô hình học sẵn của MediaPipe, có các cơ chế làm mượt, vùng trễ và phủ quyết để chống báo nhầm.
 - Tích hợp mô hình nhận diện khuôn mặt SFace để đăng ký, nhận diện người dùng và tự động chuyển hồ sơ khi người dùng thay đổi.
 - Xây dựng cơ chế cảnh báo đa kênh (hình ảnh, âm thanh, giọng nói tiếng Việt) theo hai mức độ, và lưu trữ lịch sử phiên làm việc, sự kiện cảnh báo vào cơ sở dữ liệu.
+- Xây dựng phiên bản web dùng lại phần lõi phân tích của phiên bản desktop: người dùng đăng nhập và giám sát ngay trên trình duyệt, xem thống kê và lịch sử; quản trị viên theo dõi được mọi tài khoản.
 - Xây dựng quy trình thu thập dữ liệu, nạp dữ liệu từ bộ dữ liệu công khai, huấn luyện và công cụ kiểm thử tự động theo kịch bản để đo lường độ chính xác của hệ thống.
 
 Về mặt học thuật và phát triển năng lực, đề tài giúp nhóm rèn luyện tư duy phân tích, thiết kế hệ thống phần mềm theo hướng mô-đun hóa; vận dụng kiến thức thị giác máy tính và học máy vào sản phẩm thực tế; đồng thời rèn luyện kỹ năng làm việc nhóm và viết báo cáo khoa học.
@@ -157,7 +165,7 @@ Về mặt học thuật và phát triển năng lực, đề tài giúp nhóm r
 
 ### a) Về đối tượng nghiên cứu
 
-- ***Đối tượng khoa học và công nghệ:*** Các phương pháp phát hiện buồn ngủ dựa trên thị giác máy tính, gồm đặc trưng hình học từ điểm mốc khuôn mặt (EAR, MAR, tư thế đầu), chỉ số PERCLOS và hệ số biểu cảm blendshape; mô hình điểm mốc khuôn mặt MediaPipe Face Landmarker; thuật toán phân loại Extra Trees trên đặc trưng khung hình và đặc trưng cửa sổ thời gian; mô hình nhận diện khuôn mặt SFace với độ đo tương đồng cosine; quy trình phân tích, thiết kế hướng đối tượng và thiết kế cơ sở dữ liệu quan hệ.
+- ***Đối tượng khoa học và công nghệ:*** Các phương pháp phát hiện buồn ngủ dựa trên thị giác máy tính, gồm đặc trưng hình học từ điểm mốc khuôn mặt (EAR, MAR, tư thế đầu), chỉ số PERCLOS và hệ số biểu cảm blendshape; mô hình điểm mốc khuôn mặt MediaPipe Face Landmarker; thuật toán phân loại Extra Trees trên đặc trưng khung hình và đặc trưng cửa sổ thời gian; mô hình nhận diện khuôn mặt SFace với độ đo tương đồng cosine; kiến trúc ứng dụng web thời gian thực với WebSocket và xác thực bằng JWT; quy trình phân tích, thiết kế hướng đối tượng và thiết kế cơ sở dữ liệu quan hệ.
 - ***Đối tượng khảo sát và áp dụng thực tiễn:*** Người dùng làm việc, học tập trước máy tính có trang bị webcam và có nhu cầu được nhắc nhở khi buồn ngủ hoặc mất tập trung. Tài xế xe công nghệ, nhóm thường làm việc nhiều giờ liên tục, được xem xét như đối tượng áp dụng tiềm năng của mô hình phân tích trạng thái khuôn mặt mà đề tài xây dựng.
 
 ### b) Về phạm vi nghiên cứu
@@ -169,15 +177,17 @@ Do giới hạn về thời gian thực hiện, nhóm tập trung vào các ch�
   - Phát hiện buồn ngủ dựa trên luật kết hợp hệ số nhắm mắt của MediaPipe, EAR và góc gật đầu, có hiệu chỉnh theo mức nền cá nhân. Phát hiện ngáp kết hợp mô hình Extra Trees tự huấn luyện với hệ số há miệng của MediaPipe.
   - Nhận diện người dùng bằng khuôn mặt cho các người dùng đã đăng ký; tự động chuyển hồ sơ hiệu chỉnh khi người dùng thay đổi.
   - Thu thập dữ liệu từ webcam theo nhãn, nạp bộ dữ liệu công khai YawDD và NTHU-DDD, huấn luyện mô hình và kiểm thử tự động theo kịch bản.
-  - Lưu trữ cục bộ bằng cơ sở dữ liệu SQLite.
-- ***Phạm vi môi trường triển khai:*** Ứng dụng chạy trên máy tính cá nhân hệ điều hành Windows, xử lý bằng CPU, sử dụng một webcam thông thường và giám sát một khuôn mặt tại một thời điểm.
+  - Phiên bản web: đăng ký, đăng nhập tài khoản; phân quyền hai vai trò `driver` (người dùng) và `admin` (quản trị viên); giám sát qua camera của trình duyệt; đăng ký khuôn mặt và hiệu chỉnh; biểu đồ thống kê và lịch sử phiên.
+  - Lưu trữ bằng SQLite ở phiên bản desktop và PostgreSQL ở phiên bản web. Hai cơ sở dữ liệu độc lập, không đồng bộ với nhau.
+- ***Phạm vi môi trường triển khai:*** Phiên bản desktop chạy trên máy tính cá nhân hệ điều hành Windows. Phiên bản web được triển khai ở môi trường phát triển, với máy chủ, cơ sở dữ liệu và trình duyệt trên cùng một máy tính. Cả hai xử lý bằng CPU, sử dụng webcam thông thường và giám sát một khuôn mặt cho mỗi luồng camera.
 
 ***Các giới hạn nằm ngoài phạm vi đề tài.*** Để tập trung nguồn lực vào chất lượng phát hiện trạng thái, hệ thống **chưa** triển khai:
 
 - Phân loại cảm xúc cơ bản (vui, buồn, giận dữ, sợ hãi...). Hệ thống chỉ phân tích các biểu hiện liên quan đến mức độ tỉnh táo.
-- Ứng dụng trên thiết bị di động hoặc thiết bị gắn trên phương tiện; tích hợp với nền tảng gọi xe hay hệ thống quản lý đội xe.
-- Máy chủ trung tâm, tài khoản đăng nhập, đồng bộ dữ liệu đám mây hoặc trang quản trị.
-- Giám sát nhiều khuôn mặt đồng thời và hoạt động trong điều kiện không có ánh sáng (camera hồng ngoại).
+- Ứng dụng di động cài đặt trên Android, iOS hoặc thiết bị gắn trên phương tiện; tích hợp với nền tảng gọi xe hay hệ thống quản lý đội xe. Giao diện web có bố cục thích ứng với màn hình nhỏ nhưng chưa được kiểm thử trên điện thoại.
+- Triển khai phiên bản web trên máy chủ công khai hoặc nền tảng đám mây; đồng bộ dữ liệu giữa hai phiên bản.
+- Thu thập dữ liệu và huấn luyện mô hình trên phiên bản web; các chức năng này chỉ có ở phiên bản desktop.
+- Giám sát nhiều khuôn mặt đồng thời trên một camera và hoạt động trong điều kiện không có ánh sáng (camera hồng ngoại).
 - Mô hình học máy cho trạng thái buồn ngủ: do dữ liệu nhãn buồn ngủ hợp lệ chưa đủ, trạng thái này hiện được phát hiện bằng luật (trình bày chi tiết tại Chương 2 và Chương 3).
 
 ## 4. Ý nghĩa khoa học và thực tiễn của đề tài
@@ -188,6 +198,6 @@ Do giới hạn về thời gian thực hiện, nhóm tập trung vào các ch�
 
 ### b) Ý nghĩa thực tiễn
 
-- ***Đối với người dùng:*** Cung cấp công cụ nhắc nhở tỉnh táo chi phí thấp, chỉ cần máy tính và webcam sẵn có, tự nhận ra người dùng và áp dụng ngưỡng phù hợp với từng người; dữ liệu khuôn mặt và lịch sử được lưu cục bộ trên máy.
-- ***Đối với nhóm nghiên cứu:*** Giúp nhóm vận dụng kiến thức thị giác máy tính, học máy, cơ sở dữ liệu và kỹ nghệ phần mềm vào một sản phẩm hoàn chỉnh; rèn luyện kỹ năng thu thập dữ liệu, huấn luyện, đánh giá mô hình và làm việc nhóm.
+- ***Đối với người dùng:*** Cung cấp công cụ nhắc nhở tỉnh táo chi phí thấp, chỉ cần máy tính và webcam sẵn có, tự nhận ra người dùng và áp dụng ngưỡng phù hợp với từng người. Người dùng có thể chọn phiên bản desktop để giữ toàn bộ dữ liệu trên máy, hoặc phiên bản web để xem lại thống kê và lịch sử qua tài khoản riêng.
+- ***Đối với nhóm nghiên cứu:*** Giúp nhóm vận dụng kiến thức thị giác máy tính, học máy, phát triển ứng dụng web, cơ sở dữ liệu và kỹ nghệ phần mềm vào một sản phẩm hoàn chỉnh; rèn luyện kỹ năng thu thập dữ liệu, huấn luyện, đánh giá mô hình và làm việc nhóm.
 - ***Đối với cộng đồng và hướng ứng dụng:*** Mô hình phân tích trạng thái khuôn mặt của đề tài có thể làm nền tảng để phát triển giải pháp nhắc nhở tỉnh táo cho tài xế xe công nghệ, nhóm có thời gian làm việc dài và chịu áp lực tập trung liên tục, theo hướng gọn nhẹ hơn so với các thiết bị giám sát chuyên dụng hiện có.

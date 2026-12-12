@@ -2,36 +2,45 @@
 
 *Danh mục được sinh tự động từ chú thích trong các chương. Số trang được cập nhật sau khi dàn trang trong Word (References → Update Table).*
 
-- Bảng 1.1. Các công nghệ và thư viện sử dụng trong hệ thống
-- Bảng 1.2. Mười tám đặc trưng cửa sổ thời gian
-- Bảng 1.3. Bảng tổng hợp và so sánh các chức năng chính của từng hệ thống
+- Bảng 1.1. Các công nghệ và thư viện của phần lõi và phiên bản desktop
+- Bảng 1.2. Các công nghệ bổ sung của phiên bản web
+- Bảng 1.3. Mười tám đặc trưng cửa sổ thời gian
+- Bảng 1.4. Bảng tổng hợp và so sánh các chức năng chính của từng hệ thống
 - Bảng 2.1. Tổng hợp rào cản và nhu cầu của người dùng
 - Bảng 2.2. Danh sách các quy trình nghiệp vụ cốt lõi
 - Bảng 2.3. Đặc tả quy trình đăng ký người dùng và hiệu chỉnh
 - Bảng 2.4. Đặc tả quy trình giám sát và cảnh báo thời gian thực
 - Bảng 2.5. Đặc tả quy trình thu thập dữ liệu và huấn luyện mô hình
-- Bảng 2.6. Danh sách các yêu cầu chức năng
-- Bảng 2.7. Danh sách các yêu cầu phi chức năng
-- Hình 2.1. Sơ đồ ca sử dụng tổng quát của hệ thống
-- Bảng 2.8. Đặc tả ca sử dụng giám sát buồn ngủ thời gian thực
-- Bảng 2.9. Đặc tả ca sử dụng đăng ký khuôn mặt
-- Hình 2.2. Biểu đồ hoạt động xử lý một khung hình trong tiến trình giám sát
-- Hình 2.3. Biểu đồ hoạt động đăng ký người dùng và hiệu chỉnh
-- Hình 2.4. Sơ đồ kiến trúc tổng thể của hệ thống
-- Hình 2.5. Sơ đồ quy trình trích xuất đặc trưng và nhận diện người dùng
-- Hình 2.6. Biểu đồ tuần tự tiến trình giám sát thời gian thực
-- Hình 2.7. Biểu đồ tuần tự tiến trình huấn luyện mô hình
-- Hình 2.8. Biểu đồ lớp của hệ thống
-- Bảng 2.10. Mối quan hệ giữa các lớp đối tượng
-- Hình 2.9. Sơ đồ mô hình thực thể liên kết
-- Bảng 2.11. Mối quan hệ giữa các thực thể
-- Bảng 2.12. Cấu trúc bảng users
-- Bảng 2.13. Cấu trúc bảng sessions
-- Bảng 2.14. Cấu trúc bảng samples
-- Bảng 2.15. Cấu trúc bảng faces
+- Bảng 2.6. Đặc tả quy trình giám sát qua ứng dụng web
+- Bảng 2.7. Danh sách các yêu cầu chức năng
+- Bảng 2.8. Danh sách các yêu cầu phi chức năng
+- Hình 2.1. Sơ đồ ca sử dụng của phiên bản desktop
+- Hình 2.2. Sơ đồ ca sử dụng của phiên bản web
+- Bảng 2.9. Đặc tả ca sử dụng giám sát buồn ngủ thời gian thực
+- Bảng 2.10. Đặc tả ca sử dụng đăng ký khuôn mặt
+- Bảng 2.11. Đặc tả ca sử dụng giám sát trên trình duyệt
+- Hình 2.3. Biểu đồ hoạt động xử lý một khung hình trong tiến trình giám sát
+- Hình 2.4. Biểu đồ hoạt động đăng ký người dùng và hiệu chỉnh
+- Hình 2.5. Sơ đồ kiến trúc phiên bản desktop
+- Hình 2.6. Sơ đồ kiến trúc phiên bản web
+- Hình 2.7. Sơ đồ quy trình trích xuất đặc trưng và nhận diện người dùng
+- Hình 2.8. Biểu đồ tuần tự tiến trình giám sát thời gian thực
+- Hình 2.9. Biểu đồ tuần tự tiến trình huấn luyện mô hình
+- Hình 2.10. Biểu đồ tuần tự tiến trình giám sát qua ứng dụng web
+- Hình 2.11. Biểu đồ lớp của phiên bản desktop
+- Bảng 2.12. Mối quan hệ giữa các lớp của phiên bản desktop
+- Hình 2.12. Biểu đồ lớp phía máy chủ của phiên bản web
+- Hình 2.13. Sơ đồ mô hình thực thể liên kết của phiên bản desktop (SQLite)
+- Hình 2.14. Sơ đồ mô hình thực thể liên kết của phiên bản web (PostgreSQL)
+- Bảng 2.13. Mối quan hệ giữa các thực thể
+- Bảng 2.14. Cấu trúc bảng users
+- Bảng 2.15. Cấu trúc bảng sessions
+- Bảng 2.16. Cấu trúc bảng samples
+- Bảng 2.17. Cấu trúc bảng faces
+- Bảng 2.18. Khác biệt lược đồ giữa phiên bản web và phiên bản desktop
 - Bảng 3.1. Thông số môi trường phần cứng
 - Bảng 3.2. Môi trường phần mềm và các công cụ hỗ trợ
-- Bảng 3.3. Thành phần triển khai và dung lượng
+- Bảng 3.3. Thành phần triển khai và dung lượng của phiên bản desktop
 - Hình 3.1. Giao diện màn hình đăng ký khuôn mặt
 - Hình 3.2. Giao diện màn hình hiệu chỉnh mắt 8 giây
 - Hình 3.3. Giao diện nhận diện người dùng khi khởi động
@@ -46,14 +55,23 @@
 - Hình 3.12. Giao diện công cụ kiểm thử theo kịch bản
 - Hình 3.13. Báo cáo report.md sinh ra sau một lần kiểm thử
 - Hình 3.14. Dữ liệu bảng events xem bằng DB Browser for SQLite
+- Hình 3.15. Giao diện trang đăng nhập và đăng ký
+- Hình 3.16. Giao diện web trên màn hình hẹp
+- Hình 3.17. Giao diện giám sát trực tiếp trên trình duyệt ở trạng thái tỉnh táo
+- Hình 3.18. Giao diện cảnh báo buồn ngủ mức 2 trên trình duyệt
+- Hình 3.19. Giao diện đăng ký khuôn mặt và hiệu chỉnh trên web
+- Hình 3.20. Giao diện trang thống kê và biểu đồ
+- Hình 3.21. Giao diện lịch sử phiên và chi tiết cảnh báo
 - Bảng 3.4. Tổng hợp kết quả kiểm thử chức năng tiêu biểu
 - Bảng 3.5. Tổng hợp số liệu thực nghiệm về độ chính xác và hiệu quả của hệ thống
-- Bảng 3.6. Kết quả đo lường hiệu năng các tác vụ chính
+- Bảng 3.6. Kết quả đo lường hiệu năng các tác vụ chính của phiên bản desktop
+- Bảng 3.7. Kết quả đo hiệu năng máy chủ của phiên bản web
 - Bảng A.1. Chân dung người dùng đại diện 1: Sinh viên học tập trước máy tính
 - Bảng A.2. Chân dung người dùng đại diện 2: Người làm việc văn phòng
 - Bảng A.3. Chân dung người dùng đại diện 3: Tài xế xe công nghệ
 - Bảng A.4. Bản đồ hành trình người dùng qua các giai đoạn sử dụng
-- Bảng B.1. Ma trận chức năng theo vai trò người dùng
+- Bảng B.1. Ma trận chức năng theo vai trò của phiên bản desktop
+- Bảng B.2. Ma trận phân quyền của phiên bản web
 - Bảng C.1. Danh sách câu chuyện người dùng
 - Bảng D.1. Danh sách các quy trình nghiệp vụ khác
 - Bảng D.2. Đặc tả quy trình nạp bộ dữ liệu YawDD
@@ -67,19 +85,26 @@
 - Bảng F.6. Đặc tả UC-08: Huấn luyện mô hình
 - Bảng F.7. Đặc tả UC-09: Kiểm thử tự động theo kịch bản
 - Bảng F.8. Đặc tả UC-10: Tổng hợp báo cáo kiểm thử
+- Bảng F.9. Đặc tả tóm tắt các ca sử dụng của phiên bản web
 - Hình G.1. Biểu đồ hoạt động huấn luyện mô hình
 - Hình G.2. Biểu đồ hoạt động kiểm thử tự động theo kịch bản
+- Hình G.3. Biểu đồ hoạt động giám sát trên trình duyệt
 - Hình H.1. Biểu đồ tuần tự đăng ký khuôn mặt và hiệu chỉnh
 - Hình H.2. Biểu đồ tuần tự nạp bộ dữ liệu YawDD
 - Hình H.3. Biểu đồ tuần tự kiểm thử tự động theo kịch bản
-- Bảng I.1. Cấu trúc bảng events
+- Hình H.4. Biểu đồ tuần tự đăng nhập và truy vấn thống kê có phân quyền
+- Bảng I.1. Cấu trúc bảng events của phiên bản desktop
 - Bảng I.2. Cấu trúc tệp mô hình đã huấn luyện
 - Bảng I.3. Cấu trúc tệp dataset_frames.csv (xuất bởi train.py)
 - Bảng I.4. Cấu trúc tệp dataset_windows.csv (xuất bởi train.py)
 - Bảng I.5. Cấu trúc tệp frames.csv (xuất bởi evaluate.py)
-- Bảng K.1. Kịch bản kiểm thử nhóm A (tự động) và kết quả ở điều kiện ánh sáng bình thường
+- Bảng I.6. Cấu trúc các bảng PostgreSQL của phiên bản web
+- Bảng I.7. Danh sách REST API và WebSocket
+- Bảng I.8. Các loại tin nhắn WebSocket
+- Bảng K.1. Kịch bản kiểm thử nhóm A (tự động) và kết quả
 - Bảng K.2. Kịch bản kiểm thử nhóm B (thủ công)
 - Bảng K.3. Tổng hợp kết quả nhóm A theo điều kiện kiểm thử
+- Bảng K.4. Kịch bản kiểm thử nhóm C (phiên bản web)
 
 ---
 
@@ -109,6 +134,7 @@
     - 1.2.7. Nhận diện khuôn mặt bằng mô hình SFace
     - 1.2.8. Cơ chế làm mượt và vùng trễ trong ra quyết định thời gian thực
     - 1.2.9. Các bộ dữ liệu công khai được sử dụng
+    - 1.2.10. Kỹ thuật truyền thông thời gian thực và xác thực trên web
   - 1.3. Khảo sát các hệ thống tương tự
   - Tiểu kết chương 1
 - **CHƯƠNG 2: PHÂN TÍCH VÀ THIẾT KẾ HỆ THỐNG**
@@ -149,6 +175,11 @@
     - 3.2.7. Chức năng huấn luyện mô hình
     - 3.2.8. Chức năng kiểm thử tự động theo kịch bản
     - 3.2.9. Chức năng lưu trữ và tra cứu dữ liệu
+    - 3.2.10. Đăng ký, đăng nhập và điều hướng trên web
+    - 3.2.11. Giám sát trực tiếp trên trình duyệt
+    - 3.2.12. Đăng ký khuôn mặt và hiệu chỉnh trên web
+    - 3.2.13. Thống kê và lịch sử phiên
+    - 3.2.14. Máy chủ và giao diện lập trình
   - 3.3. Thực nghiệm và đánh giá
     - 3.3.1. Kiểm thử chức năng
     - 3.3.2. Đánh giá độ chính xác và hiệu quả của hệ thống
@@ -156,6 +187,8 @@
   - Tiểu kết chương 3
 - **KẾT LUẬN**
   - 1. Những kết quả đạt được
+    - a) Về phía nhóm thực hiện
+    - b) Về phía hệ thống sản phẩm
   - 2. Những hạn chế của hệ thống
   - 3. Hướng phát triển trong tương lai
 - **DANH MỤC TÀI LIỆU THAM KHẢO**
@@ -168,5 +201,5 @@
   - Phụ lục F - Chi tiết các kịch bản ca sử dụng
   - Phụ lục G - Biểu đồ hoạt động bổ sung
   - Phụ lục H - Biểu đồ tuần tự bổ sung
-  - Phụ lục I - Chi tiết các bảng dữ liệu vật lý
+  - Phụ lục I - Chi tiết các bảng dữ liệu vật lý và giao diện lập trình
   - Phụ lục K - Chi tiết các kịch bản kiểm thử chức năng
